@@ -1,0 +1,29 @@
+name: Import published preview source
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and import the published archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive=PLAY_JAM_Public_Preview.zip
+          printf '%s  %s\n' bf2e424a082ff3b659298df1a4b601f79f2a579c685fc25cce4ab52afe865c70 "$archive" | sha256sum -c -
+          mkdir "$RUNNER_TEMP/preview-source"
+          unzip -q "$archive" -d "$RUNNER_TEMP/preview-source"
+          source="$RUNNER_TEMP/preview-source"
+          test "$(find "$source" -type f | wc -l)" -eq 34
+          test ! -e index.html && test ! -e css && test ! -e js && test ! -e assets
+          cp -a "$source/." .
+          diff -qr "$source/css" css
+          diff -qr "$source/js" js
+          diff -qr "$source/assets" assets
+          git add -- index.html css js assets sw.js manifest.webmanifest app-icon.png app-icon-192.png share-preview.jpg
+          test "$(git diff --cached --name-only | wc -l)" -eq 34
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Track the published PLAY JAM runtime as source files"
+          git push origin HEAD:main
