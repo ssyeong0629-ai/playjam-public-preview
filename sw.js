@@ -1,4 +1,4 @@
-const cacheName = 'playjam-public-preview-1';
+const cacheName = 'playjam-public-preview-draft23';
 const versionedFiles = [
   './css/app.css?v=desktop-p1',
   './js/icons.js?v=d12-type-first',
@@ -9,14 +9,14 @@ const versionedFiles = [
   './js/model.js?v=desktop-p1',
   './js/diverse.js?v=desktop-p1',
   './js/themes.js?v=d12-type-first',
-  './js/app.js?v=public-preview-1',
+  './js/app.js?v=draft23',
   './js/jelly.js?v=d12-type-first',
   './js/experience.js?v=d17-start-practice',
   './js/easter.js?v=desktop-p1',
   './js/save.js?v=desktop-p1',
-  './js/tutorial.js?v=desktop-p1',
+  './js/tutorial.js?v=draft23',
   './js/staff-sparkles.js?v=d13-start-snow',
-  './js/language.js?v=desktop-p1',
+  './js/language.js?v=draft23',
 ];
 const files = ['./', './index.html', ...versionedFiles, './js/install.js',
   './manifest.webmanifest', './app-icon.png', './app-icon-192.png'];

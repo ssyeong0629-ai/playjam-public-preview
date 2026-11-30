@@ -1,5 +1,5 @@
 'use strict';
-// Desktop practices A S D F and mouse placement, then playback and view mode. Mobile practices Tap and Draw first.
+// Desktop practices typing, then playback and view mode. Mobile practices Tap and Draw first.
 // Each highlighted button gets the same snow and dotted ring. The help button only glows at the end.
 // Work is saved independently by the editor before switching to a practice score.
 (()=>{
@@ -10,9 +10,11 @@ let i=-1,keys,ring,spot,timer,placed=0,stepAt=0,bypass=false,previousTarget=null
 let drawnPracticeNotes=[],notesBeforeExcerpt=null;
 const mobile=matchMedia('(pointer:coarse)');
 const snowFly=500,snowStagger=160,snowTail=650;
-const practiceGuides=()=>mobile.matches?GUIDES.slice(0,2):GUIDES;
+const practiceKeys='ASDF';
+const practiceGuides=()=>mobile.matches?GUIDES.slice(0,2):GUIDES.map((g,j)=>({
+ ...g,y:window.Jam.desktopKeyHeight('Key'+practiceKeys[j]),
+}));
 const spotlightTargets={1:'#play',2:'#png',3:'#save-dialog[open] .save-x',4:'#wide',6:'#wide'};
-const mousePractice=14;
 const drawSteps={
  8:{index:1,gesture:'place',label:'터치·드래그',hint:'한 손가락으로 누르거나 끌어 보세요'},
  11:{index:2,gesture:'scroll',label:'스크롤',hint:'두 손가락을 같은 방향으로 밀어 보세요'},
@@ -40,7 +42,7 @@ function build(){
  skipButton.hidden=true;
  skipButton.onclick=()=>finish(false);
  document.body.append(spot,ring,keys,playHint,skipButton);
- // keys: during ① any letter/number key places the next guide; other keys are paused until the save window
+ // During typing practice, physical letter keys play notes before the save window becomes available.
  addEventListener('keydown',e=>{
   if(i<0)return;
   if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();finish(false);return;}
@@ -50,7 +52,7 @@ function build(){
   }
   if(e.metaKey||e.ctrlKey)return;
   e.preventDefault();e.stopImmediatePropagation();
-  if(i===0&&!e.repeat&&e.key.length===1)placeNext(e.code);
+  if(i===0&&!e.repeat&&/^Key[A-Z]$/.test(e.code))placeNext(e.code);
  },true);
  // clicks: only the highlighted button works during ②–③; nothing during ①
  const gate=e=>{
@@ -64,7 +66,6 @@ function build(){
    6:'#wide',
    7:'[data-mobile-mode="draw"]',
   };
-  if(i===mousePractice&&e.target.closest?.('.staff[data-row="0"]')&&!e.target.closest('button,input,.playhead'))return;
   if(allowed[i]&&e.target.closest?.(allowed[i]))return;
   if(drawSteps[i]&&e.target.closest?.('#viewport')&&!e.target.closest('input,button:not(.note)'))return;
   e.preventDefault();e.stopImmediatePropagation();
@@ -84,7 +85,6 @@ function build(){
   if(i===7)requestAnimationFrame(()=>{if(i===7)show(8);});
  });
  const advanceGesture=event=>{
-  if(i===mousePractice&&event.type==='drawinput'){show(1);return;}
   const expected=drawSteps[i]?.gesture;
   const action=event.detail==='tap'||event.detail==='drag'?'place':event.detail;
   if(expected!==action)return;
@@ -103,12 +103,12 @@ function build(){
 }
 function placeNext(code){
  const g=practiceGuides()[placed];if(!g)return;
- window.Jam.addNote({...g,row:0,id:'tut-'+placed});placed++;
+ window.Jam.addNote({...g,y:window.Jam.desktopKeyHeight(code),desktopPitch:true,row:0,id:'tut-'+placed});placed++;
  window.Jam.guides(practiceGuides().slice(placed).map(x=>({...x,row:0})));
  const k=/^Key([A-Z])$/.exec(code||'')?.[1]||'';keys.querySelectorAll('kbd').forEach((el,n)=>{if(el.textContent===k||(!'ASDF'.includes(k||'-')&&n===placed-1)){el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit');}});
  keys.querySelectorAll('.coach-steps i').forEach((el,n)=>el.classList.toggle('on',n<placed));
  if(placed===practiceGuides().length){
-  setTimeout(()=>{if(i===0)show(mousePractice);},450);
+  setTimeout(()=>{if(i===0)show(1);},450);
  }
 }
 const mobileHints={
@@ -134,14 +134,12 @@ function show(n){i=n;document.body.classList.toggle('coach-on',n>=0);
  document.body.classList.toggle('coach-view',n===6);
  const gesture=mobile.matches&&drawSteps[n];
  playHint.hidden=mobile.matches?!mobileHints[n]&&!gesture:![1,4,6].includes(n);
- if(n===mousePractice)playHint.hidden=false;
  playHint.classList.toggle('coach-draw-gesture',Boolean(gesture));
  if(gesture){
   const twoFingers=gesture.gesture==='scroll'||gesture.gesture==='pinch';
   playHint.innerHTML=`<div class="gesture-demo gesture-${gesture.gesture}" aria-hidden="true"><i></i>${twoFingers?'<i></i>':''}</div>
    <div><strong>${gesture.index}/3 · ${gesture.label}</strong><span>${gesture.hint}</span></div>`;
- }else if(n===mousePractice)playHint.textContent='첫 오선의 빈 곳을 클릭하거나 드래그해 기호를 놓아 보세요';
- else if(mobile.matches)playHint.textContent=mobileHints[n]||'';
+ }else if(mobile.matches)playHint.textContent=mobileHints[n]||'';
  else if(n===1)playHint.innerHTML='<kbd>Shift</kbd> + <kbd>Space</kbd>로 재생';
  else if(n===6)playHint.innerHTML='<kbd>Shift</kbd> + <kbd>F</kbd>로 감상';
  else if(n===4)playHint.innerHTML='<kbd>Esc</kbd>';
@@ -151,8 +149,8 @@ function show(n){i=n;document.body.classList.toggle('coach-on',n>=0);
  if(ring.parentElement!==host)host.append(ring);
  ring.style.position=dialog?'absolute':'';
  keys.hidden=n!==0;ring.hidden=!target;
- spot.classList.toggle('coach-score',n===0||n===mousePractice);
- spot.hidden=n!==0&&n!==mousePractice&&(!target||Boolean(dialog));
+ spot.classList.toggle('coach-score',n===0);
+ spot.hidden=n!==0&&(!target||Boolean(dialog));
  snowCanvas?.remove();
  if(target){
   const steps=mobile.matches?[5,7,1,4,2,3]:[1,6,4,2,3];
@@ -196,15 +194,6 @@ function place(){
    const delta=(row.top+row.bottom-view.top-view.bottom)/2;
    if(Math.abs(delta)>2)score.scrollTop+=delta;
   }
-  return;
- }
- if(i===mousePractice){
-  const staff=$('viewport').querySelector('.staff[data-row="0"][data-part="0"]');
-  if(!staff)return;
-  const r=staff.getBoundingClientRect();
-  Object.assign(spot.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
-  playHint.style.left=r.left+r.width/2+'px';
-  playHint.style.top=Math.max($('viewport').getBoundingClientRect().top+4,r.top-playHint.offsetHeight-8)+'px';
   return;
  }
  if(i===0){

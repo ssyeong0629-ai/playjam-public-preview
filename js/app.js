@@ -2,8 +2,8 @@
 (()=>{
 const M=JamModel,A=JamAudio,$=id=>document.getElementById(id),icons=new Map(JAM_ICONS.map(i=>[i.id,i]));
 let deleteMode=false,gestureFrame=0,lastPointer=null,selectedNote=null;
-$('pages').addEventListener('pointermove',e=>{if(e.pointerType==='mouse')document.body.classList.add('mouse-placement');});
-$('pages').addEventListener('pointerdown',()=>document.body.classList.add('mouse-placement'));
+$('pages').addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!desktopInput.matches)document.body.classList.add('mouse-placement');});
+$('pages').addEventListener('pointerdown',()=>{if(!desktopInput.matches)document.body.classList.add('mouse-placement');});
 document.addEventListener('keydown',e=>{if(!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.target.closest?.('input,textarea,select,[contenteditable],dialog'))document.body.classList.remove('mouse-placement');},true);
 let inputMode='pad',inputCursor={row:0,x:0,y:6};
 const cursorHistory=new WeakMap(),PAD_STEP=1/32;
@@ -88,7 +88,11 @@ function syncInputMode(){document.body.classList.add('pad-input','unified-input'
 const keyRows=['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'];
 const fixedKeys='ASDFGHJK',fixedKeyMap=new Map([...fixedKeys].map((key,i)=>[key,{y:12-i}]));
 const keyMap=new Map(keyRows.flatMap((row,i)=>[...row].map((key,j)=>[key,{y:Math.round(i*3+j*6/(row.length-1))}])));
-const desktopKeys=new Map([...keyMap,...fixedKeyMap,['L',{y:4}]]);
+// Each physical row ascends left to right. Adjacent rows share pitches in the staff's range.
+const desktopKeys=new Map(keyRows.flatMap((row,i)=>[...row].map((key,j)=>[key,{y:[9,12,12][i]-j}])));
+const physicalLetter=code=>/^Key([A-Z])$/.exec(code||'')?.[1];
+const desktopKeyHeight=code=>desktopKeys.get(physicalLetter(code))?.y;
+let keyboardHintShown=false,hasTyped=false;
 let selectedKeyIcon='0-1',pickingGroup=0,pickingSlot=1,randomInstruments=false;
 function warmPads(){if(inputMode!=='pad'||viewing)return;return A.prepare(Array.from({length:6},(_,slot)=>({icon:Number(selectedKeyIcon.split('-')[0])+'-'+slot,y:6}))).catch(()=>{});}
 function drawInputCursor(follow=false){
@@ -245,12 +249,23 @@ function punctuationInput(symbol){
 }
 document.addEventListener('keydown',e=>{
  if(e.metaKey||e.ctrlKey||e.altKey||viewing||inputMode!=='pad'||e.target.closest?.('input,textarea,select,[contenteditable],dialog')||document.querySelector('dialog[open]'))return;
- const k=(e.code?.replace(/^(Key|Digit|Numpad)/,'')||e.key).toUpperCase(),mapped=(desktopInput.matches?desktopKeys:s.pitchMode==='fixed'?fixedKeyMap:keyMap).get(k);
+ const k=(e.code?.replace(/^(Key|Digit|Numpad)/,'')||e.key).toUpperCase();
+ const mapped=desktopInput.matches
+  ? desktopKeys.get(physicalLetter(e.code)||(!e.code?k:''))
+  : (s.pitchMode==='fixed'?fixedKeyMap:keyMap).get(k);
 
  if(supportedPunctuation.has(e.key)||'，。？！、'.includes(e.key)){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)punctuationInput(e.key);return;}
  if(e.code==='Space'&&e.shiftKey){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)(playing?pause():play());return;}if(e.code==='Space'){resetTypeTiming();e.preventDefault();e.stopImmediatePropagation();if(!e.repeat){pause();inputCursor=nextSlot(inputCursor);inputCursor.row=Math.min(inputCursor.row,M.MAX-1);extra=Math.max(extra,M.pageOf(inputCursor.row)+1);render();drawInputCursor(true);remember();}}
  else if(/^[1-6]$/.test(k)){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)openKeyPicker(Number(k)-1);}
- else if(mapped){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat){const group=randomInstruments?Math.floor(Math.random()*6):Number(selectedKeyIcon.split('-')[0]);timedInput(group+'-'+lastSlots[group],mapped.y);if(s.pitchMode==='fixed')reactKey(k);}}
+ else if(mapped){
+  e.preventDefault();e.stopImmediatePropagation();
+  if(!e.repeat){
+   hasTyped=true;
+   const group=randomInstruments?Math.floor(Math.random()*6):Number(selectedKeyIcon.split('-')[0]);
+   timedInput(group+'-'+lastSlots[group],mapped.y);
+   if(!desktopInput.matches&&s.pitchMode==='fixed')reactKey(k);
+  }
+ }
  else if(e.key==='Enter'||['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
  resetTypeTiming();e.preventDefault();e.stopImmediatePropagation();pause();let beat=inputCursor.row*32+Math.round(inputCursor.x*32);
  if(e.key==='Enter')beat=(inputCursor.row+1)*32;
@@ -406,18 +421,12 @@ function snapPoint(p,reach=1){
  return null;
 }
 function place(p,reach){
- if(!p||p.row>=M.MAX||gesture?.desktopDraw&&p.row>gesture.rowLimit&&!live)return false;
+ if(!p||p.row>=M.MAX)return false;
  if(s.notes.length>=5000){toast('이 작품의 아이콘 한도에 도달했어요.');return false;}
- p=gesture?.desktopDraw?{...p,x:drawSlot(p.x)}:snapPoint(p,reach);
+ p=snapPoint(p,reach);
  if(!p)return false;
- if(gesture?.desktopDraw){
-  const cell=p.row+':'+p.x+':'+p.y;
-  if(gesture.cells.has(cell))return false;
-  gesture.cells.add(cell);
- }
  const pool=JamVoicePools[icons.get(chosen).group];
  const n={id:'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),icon:chosen,...p,voice:pool?.[Math.floor(Math.random()*pool.length)]};
- if(gesture?.desktopDraw)n.desktopPitch=true;
  commitNote(n,false);
  if(p.x>.95&&p.row===M.start(M.pageOf(p.row))+M.count(M.pageOf(p.row))-1&&p.row+1<M.MAX)extra=M.pageOf(p.row)+2;
  inputCursor=nextSlot(n);
@@ -432,15 +441,13 @@ const drawSlot=x=>M.clamp(Math.round(x/PAD_STEP)*PAD_STEP,0,1-PAD_STEP);
 let ghost=null;
 function hideGhost(){if(ghost){ghost.remove();ghost=null;}}
 function showGhost(e){
- if(e.pointerType!=='mouse'||e.buttons||deleteMode||viewing||gesture){hideGhost();return;}
+ if(desktopInput.matches||e.pointerType!=='mouse'||e.buttons||deleteMode||viewing||gesture){hideGhost();return;}
  const p=point(e.clientX,e.clientY);
- const q=p&&(desktopInput.matches
-  ? p.row<=openDrawRow()+1?{...p,x:drawSlot(p.x)}:null
-  : snapPoint(p,1));if(!q){hideGhost();return;}
+ const q=p&&snapPoint(p,1);if(!q){hideGhost();return;}
  const part=segmentOf(q.x),row=document.querySelector(`.staff[data-row="${q.row}"][data-part="${part}"]`);if(!row){hideGhost();return;}
  if(!ghost||!ghost.isConnected){ghost=document.createElement('div');ghost.className='note note-ghost';ghost.setAttribute('aria-hidden','true');}
  const key=chosen+'|'+(s.soundTheme||'band')+'|'+(s.visualTheme||'instrument');if(ghost.dataset.key!==key){ghost.dataset.key=key;ghost.innerHTML=`<span class="shape" style="width:26px;height:26px">${noteUse({id:'ghost',icon:chosen})}</span>`;ghost.style.setProperty('--color',icons.get(chosen).color);}
- const tmp={id:'ghost',icon:chosen,row:q.row,x:q.x,y:q.y,desktopPitch:desktopInput.matches};s.notes.push(tmp);let off;try{off=visualOffsets().get('ghost');}finally{s.notes.pop();}
+ const tmp={id:'ghost',icon:chosen,row:q.row,x:q.x,y:q.y};s.notes.push(tmp);let off;try{off=visualOffsets().get('ghost');}finally{s.notes.pop();}
  ghost.style.left=(M.xOf(q.x)+(off?.dx||0)-part*642/divisions)*staffScaleX+'px';ghost.style.top=M.yOf(q.y)+(off?.dy||0)+'px';if(ghost.parentElement!==row)row.append(ghost);}
 $('pages').addEventListener('pointermove',showGhost);$('pages').addEventListener('pointerleave',hideGhost);$('pages').addEventListener('pointerdown',hideGhost);
 // Practice and tutorial previews are rendered separately from the score.
@@ -459,7 +466,7 @@ function drawGuides(){
   row.append(el);
  }
 }
-function addNote(g){const group=icons.get(g.icon).group,pool=JamVoicePools[group];const n={id:g.id||'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),icon:g.icon,row:g.row,x:g.x,y:g.y,...(pool?{voice:pool[Math.floor(Math.random()*pool.length)]}:{})};s.notes.push(n);render();preview(n);return n;}
+function addNote(g){const group=icons.get(g.icon).group,pool=JamVoicePools[group];const n={id:g.id||'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),icon:g.icon,row:g.row,x:g.x,y:g.y,...(g.desktopPitch?{desktopPitch:true,keyY:g.y}:{}),...(pool?{voice:pool[Math.floor(Math.random()*pool.length)]}:{})};s.notes.push(n);render();preview(n);return n;}
 const stampInterval = 90;
 const viewport = $('viewport');
 function noteAt(x,y){
@@ -499,7 +506,6 @@ function stamp(x,y,reach=1){
  if(!note)return;
  gesture.changed=true;
  (gesture.added??=[]).push(note);
- if(gesture.desktopDraw&&gesture.batch) return;
  render();
  document.querySelector(`[data-note="${note.id}"]`)?.classList.add('landing');
 }
@@ -507,28 +513,41 @@ $('pages').addEventListener('pointerdown',e=>{
  if(viewing||e.button!==0||gesture||e.target.closest('input,button'))return;
  if(e.pointerType==='touch'&&touchLayout.matches&&(drawNavigation||mobileMode==='tap'&&!deleteMode))return;
  const id=noteAt(e.clientX,e.clientY),hit=point(e.clientX,e.clientY);
- const desktopDraw=e.pointerType==='mouse'&&desktopInput.matches;
- const opened=desktopDraw?openDrawRow():M.MAX-1;
- if(!id&&(!hit||desktopDraw&&!live&&!deleteMode&&hit.row>opened+1))return;
+ const desktopEdit=desktopInput.matches;
+ const opened=desktopEdit?openDrawRow():M.MAX-1;
+ if(!id&&!hit)return;
  e.preventDefault();
- if(e.pointerType==='mouse')$('pages').focus({preventScroll:true});
- if(e.altKey&&!deleteMode&&inputMode==='pad'){
-  // Option/Alt+click (or drag) moves only the keyboard input cursor; nothing is placed.
-  const p=point(e.clientX,e.clientY);if(!p)return;
-  pause();gesture={type:'input-cursor',pointerId:e.pointerId};
-  inputCursor={...p,x:M.clamp(Math.round(p.x/PAD_STEP)*PAD_STEP,0,1-PAD_STEP)};drawInputCursor();remember();
-  viewport.setPointerCapture(e.pointerId);return;
+ if(desktopEdit||e.pointerType==='mouse')$('pages').focus({preventScroll:true});
+ if(!deleteMode&&inputMode==='pad'&&(e.altKey||desktopEdit&&!id)){
+  if(!hit)return;
+  if(desktopEdit&&!id&&!practice&&!hasTyped&&!keyboardHintShown){
+   keyboardHintShown=true;
+   toast('키보드를 눌러 연주해 보세요');
+  }
+  if(desktopEdit&&(live||hit.row>opened+1))return;
+  pause();
+  const wasSelected=selectedNote!==null;
+  selectedNote=null;
+  inputCursor={...hit,x:drawSlot(hit.x)};
+  if(wasSelected)render();
+  else drawInputCursor();
+  remember();
+  if(e.altKey){
+   gesture={type:'input-cursor',pointerId:e.pointerId,rowLimit:desktopEdit?opened+1:M.MAX-1};
+   viewport.setPointerCapture(e.pointerId);
+  }
+  return;
  }
  if(!live){pause();pos=0;head();}
  const mobileDraw=e.pointerType==='touch'&&touchLayout.matches&&mobileMode==='draw';
  gesture={type:deleteMode?'erase':'draw',pointerId:e.pointerId,before:clone(s),beforeCursor:{...inputCursor},x:e.clientX,y:e.clientY,at:performance.now(),changed:false,pending:mobileDraw,mobileDraw};
- if(desktopDraw){
-  Object.assign(gesture,{desktopDraw,rowLimit:Math.max(opened,hit?.row??0),cells:new Set()});
+ if(desktopEdit){
+  Object.assign(gesture,{desktopEdit,rowLimit:opened});
   selectedNote=deleteMode?null:id??null;
  }
  if(id&&!deleteMode&&live){gesture=null;return;}
  if(id&&!deleteMode){gesture.type='move';gesture.noteId=id;gesture.origin=hit??s.notes.find(n=>n.id===id);
-  if(desktopDraw)render();}
+  if(desktopEdit)render();}
  else if(!mobileDraw)beginScoreStroke();
  viewport.setPointerCapture(e.pointerId);
 });
@@ -543,25 +562,25 @@ function beginScoreStroke(){
 function moveGesture(e){
  const g=gesture;
  if(!g||g.pointerId!==e.pointerId)return;
- if(g.type==='input-cursor'){const p=point(e.clientX,e.clientY);if(p){inputCursor={...p,x:M.clamp(Math.round(p.x/PAD_STEP)*PAD_STEP,0,1-PAD_STEP)};drawInputCursor();remember();}return;}
+ if(g.type==='input-cursor'){const p=point(e.clientX,e.clientY);if(p&&p.row<=g.rowLimit){inputCursor={...p,x:drawSlot(p.x)};drawInputCursor();remember();}return;}
  if(g.type==='seek'){seekMove(e);return;}
  if(g.type==='move'){
   const current=point(e.clientX,e.clientY),origin=g.origin;
   if(!origin||!current||Math.hypot(e.clientX-g.x,e.clientY-g.y)<6)return;
   const original=g.before.notes.find(n=>n.id===g.noteId);
   const note=s.notes.find(n=>n.id===g.noteId);
-  if(!note||g.desktopDraw&&current.row>g.rowLimit)return;
+  if(!note||g.desktopEdit&&current.row>g.rowLimit)return;
   const dx=current.x-origin.x;
-  const x=g.desktopDraw&&Math.abs(dx)<PAD_STEP/2?original.x:drawSlot(original.x+dx);
-  const y=g.desktopDraw?M.clamp(original.y+current.y-origin.y,0,12):current.y;
+  const x=g.desktopEdit&&Math.abs(dx)<PAD_STEP/2?original.x:drawSlot(original.x+dx);
+  const y=g.desktopEdit?M.clamp(original.y+current.y-origin.y,0,12):current.y;
   if(note.row===current.row&&note.x===x&&note.y===y)return;
-  if(g.desktopDraw&&!g.changed){
+  if(g.desktopEdit&&!g.changed){
    retainLegacyPitches();
    g.originalLivePitch=note.livePitch;
   }
   Object.assign(note,{row:current.row,x,y});
-  if(g.desktopDraw&&y!==original.y){note.desktopPitch=true;delete note.livePitch;}
-  else if(g.desktopDraw&&!original.desktopPitch){
+  if(g.desktopEdit&&y!==original.y){note.desktopPitch=true;delete note.livePitch;}
+  else if(g.desktopEdit&&!original.desktopPitch){
    delete note.desktopPitch;
    if(g.originalLivePitch)note.livePitch=g.originalLivePitch;
   }
@@ -583,14 +602,6 @@ function moveGesture(e){
    if(id)ids.add(id);
   }
   if(erase(ids)){g.changed=true;render();}
- }else if(g.desktopDraw){
-  const distance=Math.hypot(x-g.x,y-g.y);
-  const steps=Math.min(64,Math.ceil(distance/Math.max(6,14*zoom)));
-  const count=s.notes.length;
-  g.batch=true;
-  for(let i=1;i<=steps;i++)stamp(g.x+(x-g.x)*i/steps,g.y+(y-g.y)*i/steps);
-  g.batch=false;
-  if(s.notes.length!==count)render();
  }else if(performance.now()-g.at>=stampInterval){
   stamp(x,y,1);
   g.at=performance.now();
@@ -628,7 +639,7 @@ function end(cancel=false){
 window.addEventListener('pointerup',e=>{
  if(e.pointerId!==gesture?.pointerId)return;
  if(gesture.pending&&gesture.type!=='move')beginScoreStroke();
- else if(gesture.desktopDraw&&gesture.type==='move')moveGesture(e);
+ else if(gesture.desktopEdit&&gesture.type==='move')moveGesture(e);
  end();
 });window.addEventListener('pointercancel',e=>{if(e.pointerId===gesture?.pointerId)end(true);});viewport.addEventListener('lostpointercapture',e=>{if(e.pointerId===gesture?.pointerId)end(true);});window.addEventListener('blur',()=>{end(true);pause();});
 let preparing=false,playMetrics=null,playbackRow=-1;
@@ -1345,5 +1356,5 @@ function endPractice(){
  remember();
  $('pages').focus({preventScroll:true});
 }
-window.Jam={beginPractice,endPractice,get practicing(){return Boolean(practice);},get playbackId(){return playing?pending:null;},get playbackRow(){return playbackRow;},get playbackLastRow(){return live?.row??playMetrics?.lastRow;},get state(){return s;},get zoomRatio(){return ratio;},setZoomRatio(value){ratio=value;fit(false);},setMobileMode,instrumentSVG:representative,guides(list){guideNotes=list||[];drawGuides();},addNote,svgPage,exportRowTop,render,segmentOf,play,playFrom,pause};
+window.Jam={beginPractice,endPractice,desktopKeyHeight,get practicing(){return Boolean(practice);},get playbackId(){return playing?pending:null;},get playbackRow(){return playbackRow;},get playbackLastRow(){return live?.row??playMetrics?.lastRow;},get state(){return s;},get zoomRatio(){return ratio;},setZoomRatio(value){ratio=value;fit(false);},setMobileMode,instrumentSVG:representative,guides(list){guideNotes=list||[];drawGuides();},addNote,svgPage,exportRowTop,render,segmentOf,play,playFrom,pause};
 })();
