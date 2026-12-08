@@ -838,6 +838,14 @@ body #editor #live-staff button[aria-pressed=true]{background:#ffffff0e;box-shad
 </style><style>
 body #editor #grid .row-label .audition{position:relative}
 body #editor #grid .row-label .audition::after{content:"";position:absolute;right:5px;top:5px;width:5px;height:5px;border:solid #aaa;border-width:0 1.3px 1.3px 0;transform:rotate(45deg);pointer-events:none}
+</style><style>
+.touch-prompt{display:none}
+@media(pointer:coarse){.desktop-prompt{display:none}.touch-prompt{display:inline}}
+body #editor #live-staff button{height:100%}
+</style><style>
+@media(max-width:720px){
+  body main:has(#editor:not([hidden])){width:100%;--score-inset:6px;padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px)}
+}
 </style></head>
 <body><div id="page-snow" aria-hidden="true"><i style="left:0.00%;--size:1px;--alpha:0.25;animation-duration:10s;animation-delay:-0.00s"></i><i style="left:61.80%;--size:1.5px;--alpha:0.34;animation-duration:11s;animation-delay:-8.30s"></i><i style="left:23.61%;--size:2px;--alpha:0.42;animation-duration:12s;animation-delay:-6.12s"></i><i style="left:85.41%;--size:1px;--alpha:0.51;animation-duration:13s;animation-delay:-3.44s"></i><i style="left:47.21%;--size:1.5px;--alpha:0.25;animation-duration:14s;animation-delay:-0.27s"></i><i style="left:9.02%;--size:2px;--alpha:0.34;animation-duration:15s;animation-delay:-11.62s"></i><i style="left:70.82%;--size:1px;--alpha:0.42;animation-duration:16s;animation-delay:-8.47s"></i><i style="left:32.62%;--size:1.5px;--alpha:0.51;animation-duration:17s;animation-delay:-4.83s"></i><i style="left:94.43%;--size:2px;--alpha:0.25;animation-duration:18s;animation-delay:-0.70s"></i><i style="left:56.23%;--size:1px;--alpha:0.34;animation-duration:10s;animation-delay:-7.94s"></i><i style="left:18.03%;--size:1.5px;--alpha:0.42;animation-duration:11s;animation-delay:-6.04s"></i><i style="left:79.84%;--size:2px;--alpha:0.51;animation-duration:12s;animation-delay:-3.64s"></i><i style="left:41.64%;--size:1px;--alpha:0.25;animation-duration:13s;animation-delay:-0.76s"></i><i style="left:3.44%;--size:1.5px;--alpha:0.34;animation-duration:14s;animation-delay:-11.39s"></i><i style="left:65.25%;--size:2px;--alpha:0.42;animation-duration:15s;animation-delay:-8.52s"></i><i style="left:27.05%;--size:1px;--alpha:0.51;animation-duration:16s;animation-delay:-5.17s"></i><i style="left:88.85%;--size:1.5px;--alpha:0.25;animation-duration:17s;animation-delay:-1.33s"></i><i style="left:50.66%;--size:2px;--alpha:0.34;animation-duration:18s;animation-delay:-14.99s"></i><i style="left:12.46%;--size:1px;--alpha:0.42;animation-duration:10s;animation-delay:-5.88s"></i><i style="left:74.26%;--size:1.5px;--alpha:0.51;animation-duration:11s;animation-delay:-3.77s"></i><i style="left:36.07%;--size:2px;--alpha:0.25;animation-duration:12s;animation-delay:-1.17s"></i><i style="left:97.87%;--size:1px;--alpha:0.34;animation-duration:13s;animation-delay:-11.08s"></i><i style="left:59.67%;--size:1.5px;--alpha:0.42;animation-duration:14s;animation-delay:-8.50s"></i><i style="left:21.48%;--size:2px;--alpha:0.51;animation-duration:15s;animation-delay:-5.43s"></i><i style="left:83.28%;--size:1px;--alpha:0.25;animation-duration:16s;animation-delay:-1.87s"></i><i style="left:45.09%;--size:1.5px;--alpha:0.34;animation-duration:17s;animation-delay:-14.82s"></i><i style="left:6.89%;--size:2px;--alpha:0.42;animation-duration:18s;animation-delay:-11.28s"></i><i style="left:68.69%;--size:1px;--alpha:0.51;animation-duration:10s;animation-delay:-3.82s"></i><i style="left:30.50%;--size:1.5px;--alpha:0.25;animation-duration:11s;animation-delay:-1.50s"></i><i style="left:92.30%;--size:2px;--alpha:0.34;animation-duration:12s;animation-delay:-10.70s"></i><i style="left:54.10%;--size:1px;--alpha:0.42;animation-duration:13s;animation-delay:-8.40s"></i><i style="left:15.91%;--size:1.5px;--alpha:0.51;animation-duration:14s;animation-delay:-5.62s"></i><i style="left:77.71%;--size:2px;--alpha:0.25;animation-duration:15s;animation-delay:-2.34s"></i><i style="left:39.51%;--size:1px;--alpha:0.34;animation-duration:16s;animation-delay:-14.58s"></i><i style="left:1.32%;--size:1.5px;--alpha:0.42;animation-duration:17s;animation-delay:-11.32s"></i><i style="left:63.12%;--size:2px;--alpha:0.51;animation-duration:18s;animation-delay:-7.57s"></i><i style="left:24.92%;--size:1px;--alpha:0.25;animation-duration:10s;animation-delay:-1.76s"></i><i style="left:86.73%;--size:1.5px;--alpha:0.34;animation-duration:11s;animation-delay:-10.23s"></i><i style="left:48.53%;--size:2px;--alpha:0.42;animation-duration:12s;animation-delay:-8.22s"></i><i style="left:10.33%;--size:1px;--alpha:0.51;animation-duration:13s;animation-delay:-5.72s"></i><i style="left:72.14%;--size:1.5px;--alpha:0.25;animation-duration:14s;animation-delay:-2.73s"></i><i style="left:33.94%;--size:2px;--alpha:0.34;animation-duration:15s;animation-delay:-14.25s"></i><i style="left:95.74%;--size:1px;--alpha:0.42;animation-duration:16s;animation-delay:-11.28s"></i><i style="left:57.55%;--size:1.5px;--alpha:0.51;animation-duration:17s;animation-delay:-7.82s"></i><i style="left:19.35%;--size:2px;--alpha:0.25;animation-duration:18s;animation-delay:-3.86s"></i><i style="left:81.15%;--size:1px;--alpha:0.34;animation-duration:10s;animation-delay:-9.69s"></i><i style="left:42.96%;--size:1.5px;--alpha:0.42;animation-duration:11s;animation-delay:-7.97s"></i><i style="left:4.76%;--size:2px;--alpha:0.51;animation-duration:12s;animation-delay:-5.75s"></i><i style="left:66.56%;--size:1px;--alpha:0.25;animation-duration:13s;animation-delay:-3.04s"></i><i style="left:28.37%;--size:1.5px;--alpha:0.34;animation-duration:14s;animation-delay:-13.85s"></i><i style="left:90.17%;--size:2px;--alpha:0.42;animation-duration:15s;animation-delay:-11.16s"></i><i style="left:51.97%;--size:1px;--alpha:0.51;animation-duration:16s;animation-delay:-7.98s"></i><i style="left:13.78%;--size:1.5px;--alpha:0.25;animation-duration:17s;animation-delay:-4.31s"></i><i style="left:75.58%;--size:2px;--alpha:0.34;animation-duration:18s;animation-delay:-0.15s"></i><i style="left:37.38%;--size:1px;--alpha:0.42;animation-duration:10s;animation-delay:-7.63s"></i><i style="left:99.19%;--size:1.5px;--alpha:0.51;animation-duration:11s;animation-delay:-5.70s"></i><i style="left:60.99%;--size:2px;--alpha:0.25;animation-duration:12s;animation-delay:-3.28s"></i><i style="left:22.79%;--size:1px;--alpha:0.34;animation-duration:13s;animation-delay:-0.36s"></i><i style="left:84.60%;--size:1.5px;--alpha:0.42;animation-duration:14s;animation-delay:-10.96s"></i><i style="left:46.40%;--size:2px;--alpha:0.51;animation-duration:15s;animation-delay:-8.07s"></i><i style="left:8.20%;--size:1px;--alpha:0.25;animation-duration:16s;animation-delay:-4.68s"></i><i style="left:70.01%;--size:1.5px;--alpha:0.34;animation-duration:17s;animation-delay:-0.81s"></i><i style="left:31.81%;--size:2px;--alpha:0.42;animation-duration:18s;animation-delay:-14.44s"></i><i style="left:93.61%;--size:1px;--alpha:0.51;animation-duration:10s;animation-delay:-5.57s"></i><i style="left:55.42%;--size:1.5px;--alpha:0.25;animation-duration:11s;animation-delay:-3.43s"></i><i style="left:17.22%;--size:2px;--alpha:0.34;animation-duration:12s;animation-delay:-0.80s"></i><i style="left:79.02%;--size:1px;--alpha:0.42;animation-duration:13s;animation-delay:-10.68s"></i><i style="left:40.83%;--size:1.5px;--alpha:0.51;animation-duration:14s;animation-delay:-8.07s"></i><i style="left:2.63%;--size:2px;--alpha:0.25;animation-duration:15s;animation-delay:-4.97s"></i><i style="left:64.43%;--size:1px;--alpha:0.34;animation-duration:16s;animation-delay:-1.38s"></i></div><main>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -872,14 +880,14 @@ body #editor #grid .row-label .audition::after{content:"";position:absolute;righ
   <div class="rhythm-editor">
 <div class="tempo-tools"><label><output id="speed">140 BPM</output><input id="tempo" aria-label="템포 BPM" type="range" value="140" min="60" max="200"></label></div>
 <div id="jump"><button id="baseBeat" aria-pressed="true">기본 비트</button><div id="animals"><button id="animal-toggle" type="button" aria-expanded="false" aria-controls="animal-options" aria-label="캐릭터 선택 · 토끼"></button><div id="animal-options" role="group" aria-label="캐릭터 선택" hidden></div></div><button id="clear" disabled>전체 초기화</button><details class="jam-help"><summary><span aria-hidden="true">?</span>도움말</summary><div class="help-body"><dl>
-<dt>첫 음 입력</dt><dd>빈 칸 누르기</dd>
+<dt>키보드 연주</dt><dd>A S D F · 1–4박</dd><dt>악기 이동</dt><dd>↑ ↓</dd><dt>재생·정지</dt><dd>Space</dd><dt>첫 음 입력</dt><dd>빈 칸 누르기</dd>
 <dt>박자 나누기</dt><dd>같은 칸 1~4번 누르기</dd>
 <dt>칸 비우기</dt><dd>다섯 번째 누르기</dd>
 <dt>악기 미리듣기</dt><dd>스피커 누르기</dd>
 <dt>악기 바꾸기</dt><dd>악기 이름 누르기</dd>
 <dt>루프 켜기·끄기</dt><dd>루프 이름 누르기</dd>
 </dl><p class="keys">↑ ↓ 악기 선택 · 1–4 박자 입력<br>스페이스 재생·일시정지</p></div></details></div>
-<div id="bank" role="group" aria-label="루프"></div><p id="first-note-hint">빈 칸 하나를 눌러 첫 소리를 놓아보세요</p><div id="live-staff" role="group" aria-label="네 박 악보 · 입력할 박 선택"></div><small id="key-tip">박을 고르고 A · S · D · F로 악기 연주</small><div id="rack"><div id="grid" class="grid" aria-label="악기별 박자 선택"></div>
+<div id="bank" role="group" aria-label="루프"></div><p id="first-note-hint"><span class="desktop-prompt">A · S · D · F 중 하나를 눌러보세요</span><span class="touch-prompt">빈 칸 하나를 눌러보세요</span></p><div id="live-staff" role="group" aria-label="네 박 악보 · 입력할 박 선택"></div><div id="rack"><div id="grid" class="grid" aria-label="악기별 박자 선택"></div>
 </div>
   </div>
 </div>
@@ -1326,18 +1334,19 @@ function rowTitle(index) {
   return rowName(instruments[index]) + (number > 1 ? " "+number : "");
 }
 const muted = new Map();
-
+const tapPatterns=new Map();
 function band(){return [...visibleRows].filter(i=>!instruments[i].phrase)}
 function takeRow(i){
- const data={pos:band().indexOf(i),rhythm:hits[i].slice(),volume:volumeLevels[i],mute:muted.get(i)};
+ const data={pos:band().indexOf(i),rhythm:hits[i].slice(),volume:volumeLevels[i],mute:muted.get(i),patterns:hits[i].map((_,b)=>tapPatterns.get(i+":"+b))};
  routes.get(i)?.disconnect();routes.delete(i);
+ hits[i].forEach((_,b)=>tapPatterns.delete(i+":"+b));
  hits[i].fill(0);volumeLevels[i]=50;muted.delete(i);visibleRows.delete(i);
  return data;
 }
 function placeRow(source,data){
  const order=band(),i=allocateRow(source,visibleRows);
  if(data.rhythm){
-   hits[i]=data.rhythm.slice();volumeLevels[i]=data.volume;
+   data.patterns?.forEach((v,b)=>{if(v)tapPatterns.set(i+":"+b,v)});hits[i]=data.rhythm.slice();volumeLevels[i]=data.volume;
    if(data.mute!==undefined)muted.set(i,data.mute);
  }
  order.splice(data.pos,0,i);
@@ -1518,13 +1527,16 @@ for(let b=0;b<4;b++){
 }
 function renderStaff(){
   const rows=band();
+  const active=rows.filter(r=>hits[r].some(Boolean));
+  const height=Math.max(48,active.length*16+8);
+  staff.style.height=height+"px";
   [...staff.children].forEach((btn,b)=>{
     btn.setAttribute("aria-pressed",String(b===selectedBeat));btn.replaceChildren();
     rows.forEach((row,r)=>{
       const count=Math.min(4,hits[row][b]);
       for(let i=0;i<count;i++){
         const img=new Image();img.alt="";img.src=noteAssets[row];
-        img.style.left=(100*(i+.5)/count)+"%";img.style.top=(8+32*r/Math.max(1,rows.length-1))+"px";btn.append(img);
+        img.style.left=(100*(i+.5)/count)+"%";img.style.top=(height/2+(active.indexOf(row)-(active.length-1)/2)*16)+"px";btn.append(img);
       }
     });
   });
@@ -1681,7 +1693,7 @@ function sampleHit(name, time, gain, length, pitch, destination = master, animat
   if (animate && gain > 0) queuePulse(name, time);
   source.stop(time + length + .16);
   source.onended = () => { source.disconnect(); envelope.disconnect(); };
-  return ()=>{const t=context.currentTime; envelope.gain.cancelScheduledValues(t);envelope.gain.setTargetAtTime(0,t,.015);source.stop(t+.08)};
+  return ()=>{const t=context.currentTime;if(t<time){source.stop(t);return} envelope.gain.cancelScheduledValues(t);envelope.gain.setTargetAtTime(0,t,.015);source.stop(t+.08)};
 }
 
 const barAttacks=new Map();
@@ -1696,6 +1708,8 @@ function queueBar(row,start,natureVoice){
   const recent=(barAttacks.get(row)||[]).filter(t=>t>context.currentTime-1.6);
   recent.push(start);barAttacks.set(row,recent);
 }
+const liveStrikes=new Map(), loopStrikes=new Map();
+const overlapWindow=.065;
 function hit(index, beat, time, strength = 1, entry = null) {
   const voice = instruments[index];
   if (!volumeLevels[index]) return;
@@ -1716,8 +1730,11 @@ function hit(index, beat, time, strength = 1, entry = null) {
     return;
   }
   const duration = count>=5 ? (1+(count-5)/8)*60/Number(tempo.value) : voice.partials && count>1 ? Math.min(voice.length,beatLength/count*.86) : voice.length;
+  const key=index+":"+beat;
+  if(Math.abs(time-(liveStrikes.get(key)??-Infinity))<overlapWindow)return;
   queueBar(index,time);
-  sampleHit(voice.sample, time, voice.gain * strength, duration, voice.pitches?.[0], routes.get(index),true,count>=5);
+  const cancel=sampleHit(voice.sample, time, voice.gain * strength, duration, voice.pitches?.[0], routes.get(index),true,count>=5);
+  loopStrikes.set(key,{time,cancel});
 
 }
 
@@ -1728,7 +1745,8 @@ function playSubdivisions(index, beat, start, count) {
     return;
   }
   for (let strike = 0; strike < (count>=5?1:count); strike++) {
-    const time = start + strike * beatLength / count;
+    const offset=tapPatterns.get(index+":"+beat)?.[strike] ?? strike/count;
+    const time=start+offset*beatLength;
     const strength = (count === 1 || count>=5) ? 1 : strike === count - 1 ? .90 : .67;
     hit(index, beat, time, strength);
   }
@@ -1845,6 +1863,7 @@ animalToggle.onclick=()=>{animalOptions.hidden=!animalOptions.hidden;animalToggl
 document.addEventListener("click",e=>{if(!e.target.closest("#animals"))closeAnimals()});
 document.querySelector("#animals").onkeydown=e=>{if(e.key==="Escape"){closeAnimals();animalToggle.focus()}};
 function toggle(index, beat) {
+  tapPatterns.delete(index+":"+beat);
   stopAudition();
   const phrase=instruments[index].phrase;
   if(phrase){
@@ -1872,6 +1891,7 @@ function toggle(index, beat) {
 }
 
 function stop() {
+  liveStrikes.clear();loopStrikes.clear();
   if(timer!==undefined && context)rabbitRest=Math.max(0,context.currentTime-rabbitStart);
   barAttacks.clear();natureLoopHits.clear();motionCounts.clear();
   playbackRequest++;
@@ -1898,49 +1918,60 @@ function stop() {
   render();
 }
 
+async function strikeKey(row,beat){
+  const voice=instruments[row],key=row+":"+beat;
+  selectedBeat=beat;
+  if(!hits[row][beat])hits[row][beat]=1;
+  cueInputBloom(row,beat);
+  const request=playbackRequest;
+  try{
+    if(!buffers.has(voice.sample)||context.state!=="running")await audioReady();
+    if(request!==playbackRequest || finished)return;
+    const now=context.currentTime, scheduled=loopStrikes.get(key);
+    const coincides=scheduled && Math.abs(scheduled.time-now)<overlapWindow;
+    if(coincides && scheduled.time>now)scheduled.cancel();
+    if(!coincides || scheduled.time>now){
+      sampleHit(voice.sample,now,voice.gain*volumeLevels[row]/100,voice.length,voice.pitches?.[0],master||context.destination);
+      queueBar(row,now);
+    }
+    loopStrikes.delete(key);
+    liveStrikes.set(key,now);
+    if(!wantPlayback)await readyToStart();else render();
+  }catch{render();status.textContent="소리를 열지 못했어요. 다시 눌러 주세요."}
+}
 window.addEventListener("keydown", event => {
   if (finished || voiceDialog.open || event.defaultPrevented || event.isComposing ||
       event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
       event.target?.closest?.("input,textarea,select,[contenteditable]")) return;
   if (["Delete","Backspace"].includes(event.key)) {
     event.preventDefault();
-    if(!band().includes(selectedRow)||rack.classList.contains("loops"))return; hits[selectedRow][selectedBeat] = 0;
+    if(!band().includes(selectedRow)||rack.classList.contains("loops"))return; tapPatterns.delete(selectedRow+":"+selectedBeat);hits[selectedRow][selectedBeat] = 0;
     render();
     return;
   }
-  const slot=["KeyA","KeyS","KeyD","KeyF"].indexOf(event.code);
-  if(slot>=0 && animalOptions.hidden){
-    const row=band()[slot];if(row===undefined || event.repeat)return;
-    event.preventDefault();selectRow(row);
-    const wasPlaying=wantPlayback;
-    toggle(row,selectedBeat);
-    if(wasPlaying && hits[row][selectedBeat])rowNodes[row][0].querySelector(".sound-preview")?.click();
-    return;
-  }
-  const digit = /^[1-4]$/.test(event.key);
-  const direction = event.key === "ArrowUp" ? -1 : event.key === "ArrowDown" ? 1 : 0;
-  if (!digit && !direction && event.code !== "Space") return;
-  if (event.code === "Space" && event.target?.closest?.("button,summary")) return;
+  if (!animalOptions.hidden) return;
+  const keyBeat=["KeyA","KeyS","KeyD","KeyF"].indexOf(event.code);
+  const beat=keyBeat>=0 ? keyBeat : /^[1-4]$/.test(event.key) ? Number(event.key)-1 : -1;
+  const direction=event.key==="ArrowUp" ? -1 : event.key==="ArrowDown" ? 1 : 0;
+  const space=event.code==="Space" || event.key===" ";
+  if(beat<0 && !direction && !space)return;
   event.preventDefault();
-  if (event.repeat) return;
-  if (event.code === "Space") {
-    transport.click();
-    return;
-  }
-  if(rack.classList.contains("loops"))return; if(!band().length)return;if(!band().includes(selectedRow))selectRow(band()[0]);
-  if (direction) {
-    const rows = [...visibleRows].filter(i=>!instruments[i].phrase);
-    selectRow(rows[rows.indexOf(selectedRow)+direction] ?? selectedRow);
-  }
-  const cell = buttons[selectedRow][instruments[selectedRow].phrase ? 0 : digit ? Number(event.key)-1 : selectedBeat];
+  if(event.repeat)return;
+  if(space){transport.click();return}
+  const rows=band();
+  if(!rows.length || rack.classList.contains("loops"))return;
+  if(!rows.includes(selectedRow))selectRow(rows[0]);
+  if(direction)selectRow(rows[rows.indexOf(selectedRow)+direction] ?? selectedRow);
+  const cell=buttons[selectedRow][beat>=0?beat:selectedBeat];
   cell.focus({preventScroll:true});
   cell.scrollIntoView({block:"nearest",inline:"nearest"});
-  if (digit) cell.click();
+  if(keyBeat>=0)strikeKey(selectedRow,beat);
+  else if(beat>=0)cell.click();
 });
 transport.addEventListener("click", () => { if (wantPlayback) stop(); else readyToStart(); });
 clear.addEventListener("click", () => {
   chooseAnimal("Scratch");stop();wavePanel.inputBlooms=[];waitingLoops.clear();setBasic(true);
-  hits.forEach(row => row.fill(0));
+  tapPatterns.clear();hits.forEach(row => row.fill(0));
   volumeLevels.fill(50);tempo.value=tempo.defaultValue;tempo.oninput();
   muted.clear();resetVisibleRows(baseBand);
   for(const a of [instruments,hits,volumeLevels,noteAssets])a.length=catalog.length;
@@ -1971,7 +2002,7 @@ function encodeJam(rows) {
 }
 function updateTitle(){
   const url=new URL(location.href);
-  url.hash="jam="+encodeJam(hits)+"&"+new URLSearchParams({base:basic?"1":"0",mute:[...visibleRows].map(i=>muted.get(i)??"").join(",")});
+  url.hash="jam="+encodeJam(hits)+"&"+new URLSearchParams({base:basic?"1":"0",timing:JSON.stringify([...visibleRows].map(i=>hits[i].map((_,b)=>tapPatterns.get(i+":"+b)??null))),mute:[...visibleRows].map(i=>muted.get(i)??"").join(",")});
   shareUrl.value=url.href;
   shareNote.textContent="";
 }
@@ -2821,7 +2852,7 @@ function openHash() {
   const rows = decodeJam(location.hash);
   if (!rows) return;
   waitingLoops.clear();setBasic(new URLSearchParams(location.hash.slice(1)).get("base")!=="0");tempo.value=rows.bpm; tempo.oninput();
-  hits.forEach(row=>row.fill(0));
+  tapPatterns.clear();hits.forEach(row=>row.fill(0));
   volumeLevels.fill(50);
   stop();
   muted.clear();resetVisibleRows(baseBand);
@@ -2834,6 +2865,13 @@ function openHash() {
     hits[index].splice(0,beatCount,...rhythm);
     volumeLevels[index]=volume;
   }
+  try{
+    const timing=JSON.parse(new URLSearchParams(location.hash.slice(1)).get("timing"));
+    rows.forEach((r,j)=>r.rhythm.forEach((count,b)=>{
+      const v=timing?.[j]?.[b];
+      if(Array.isArray(v)&&v.length===count&&count<=4&&v[0]===0&&v.every((n,k)=>Number.isFinite(n)&&n>=0&&n<1&&(!k||n>=v[k-1])))tapPatterns.set(r.index+":"+b,v);
+    }));
+  }catch{}
   const saved=(new URLSearchParams(location.hash.slice(1)).get("mute")||"").split(",");
   rows.forEach((r,j)=>{if(!r.volume && saved[j] && +saved[j]>=0 && +saved[j]<=100)muted.set(r.index,+saved[j])});
   const restored = rows.map(row=>row.index);
