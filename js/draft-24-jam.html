@@ -909,7 +909,7 @@ body #editor #jump #baseBeat{margin-right:6px;padding-right:9px}
 }
 </style><style>
 body #editor #rack #grid{grid-template-columns:var(--instrument-column) repeat(8,minmax(0,1fr))}
-body #editor #rack #grid button.cell{min-width:0;width:100%}
+body #editor #rack #grid button.cell{min-width:0;width:100%;height:auto;max-height:none;align-self:stretch;margin-block:0}
 </style><style>
 body #editor #rack #grid button.cell:has(.hit + .hit){gap:1px}
 body #editor #rack #grid button.cell:has(.hit + .hit) .hit{width:min(42%,17px);height:18px;transform:none}
