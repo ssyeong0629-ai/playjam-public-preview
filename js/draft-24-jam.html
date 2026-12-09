@@ -980,7 +980,13 @@ body #editor #rack #grid button.cell{min-height:var(--row-control)}
   42% { transform:translateY(-4px) scale(.98,1.035); }
   68% { transform:scale(1.015,.985); }
   84% { transform:translateY(-1px); }
- }</style></head>
+ }.start-note,.start-burst,.start-burst b{position:absolute}
+.start-note{width:24px;height:24px;animation:start-hop 1.65s ease-in-out infinite}
+@keyframes start-hop{0%,60%,100%{transform:translateY(0) rotate(-8deg)}30%{transform:translateY(-15px) rotate(9deg)}}
+.start-burst b{width:3px;height:3px;border-radius:50%;background:#fff;opacity:0;animation:start-sparks 4s ease-out infinite}
+@keyframes start-sparks{0%{opacity:0}5%{opacity:.78}32%,100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+@media(prefers-reduced-motion:reduce){.start-note,.start-burst b{animation:none}}
+</style></head>
 <body><div id="page-snow" aria-hidden="true"><i style="left:0.00%;--size:1px;--alpha:0.25;animation-duration:10s;animation-delay:-0.00s"></i><i style="left:61.80%;--size:1.5px;--alpha:0.34;animation-duration:11s;animation-delay:-8.30s"></i><i style="left:23.61%;--size:2px;--alpha:0.42;animation-duration:12s;animation-delay:-6.12s"></i><i style="left:85.41%;--size:1px;--alpha:0.51;animation-duration:13s;animation-delay:-3.44s"></i><i style="left:47.21%;--size:1.5px;--alpha:0.25;animation-duration:14s;animation-delay:-0.27s"></i><i style="left:9.02%;--size:2px;--alpha:0.34;animation-duration:15s;animation-delay:-11.62s"></i><i style="left:70.82%;--size:1px;--alpha:0.42;animation-duration:16s;animation-delay:-8.47s"></i><i style="left:32.62%;--size:1.5px;--alpha:0.51;animation-duration:17s;animation-delay:-4.83s"></i><i style="left:94.43%;--size:2px;--alpha:0.25;animation-duration:18s;animation-delay:-0.70s"></i><i style="left:56.23%;--size:1px;--alpha:0.34;animation-duration:10s;animation-delay:-7.94s"></i><i style="left:18.03%;--size:1.5px;--alpha:0.42;animation-duration:11s;animation-delay:-6.04s"></i><i style="left:79.84%;--size:2px;--alpha:0.51;animation-duration:12s;animation-delay:-3.64s"></i><i style="left:41.64%;--size:1px;--alpha:0.25;animation-duration:13s;animation-delay:-0.76s"></i><i style="left:3.44%;--size:1.5px;--alpha:0.34;animation-duration:14s;animation-delay:-11.39s"></i><i style="left:65.25%;--size:2px;--alpha:0.42;animation-duration:15s;animation-delay:-8.52s"></i><i style="left:27.05%;--size:1px;--alpha:0.51;animation-duration:16s;animation-delay:-5.17s"></i><i style="left:88.85%;--size:1.5px;--alpha:0.25;animation-duration:17s;animation-delay:-1.33s"></i><i style="left:50.66%;--size:2px;--alpha:0.34;animation-duration:18s;animation-delay:-14.99s"></i><i style="left:12.46%;--size:1px;--alpha:0.42;animation-duration:10s;animation-delay:-5.88s"></i><i style="left:74.26%;--size:1.5px;--alpha:0.51;animation-duration:11s;animation-delay:-3.77s"></i><i style="left:36.07%;--size:2px;--alpha:0.25;animation-duration:12s;animation-delay:-1.17s"></i><i style="left:97.87%;--size:1px;--alpha:0.34;animation-duration:13s;animation-delay:-11.08s"></i><i style="left:59.67%;--size:1.5px;--alpha:0.42;animation-duration:14s;animation-delay:-8.50s"></i><i style="left:21.48%;--size:2px;--alpha:0.51;animation-duration:15s;animation-delay:-5.43s"></i><i style="left:83.28%;--size:1px;--alpha:0.25;animation-duration:16s;animation-delay:-1.87s"></i><i style="left:45.09%;--size:1.5px;--alpha:0.34;animation-duration:17s;animation-delay:-14.82s"></i><i style="left:6.89%;--size:2px;--alpha:0.42;animation-duration:18s;animation-delay:-11.28s"></i><i style="left:68.69%;--size:1px;--alpha:0.51;animation-duration:10s;animation-delay:-3.82s"></i><i style="left:30.50%;--size:1.5px;--alpha:0.25;animation-duration:11s;animation-delay:-1.50s"></i><i style="left:92.30%;--size:2px;--alpha:0.34;animation-duration:12s;animation-delay:-10.70s"></i><i style="left:54.10%;--size:1px;--alpha:0.42;animation-duration:13s;animation-delay:-8.40s"></i><i style="left:15.91%;--size:1.5px;--alpha:0.51;animation-duration:14s;animation-delay:-5.62s"></i><i style="left:77.71%;--size:2px;--alpha:0.25;animation-duration:15s;animation-delay:-2.34s"></i><i style="left:39.51%;--size:1px;--alpha:0.34;animation-duration:16s;animation-delay:-14.58s"></i><i style="left:1.32%;--size:1.5px;--alpha:0.42;animation-duration:17s;animation-delay:-11.32s"></i><i style="left:63.12%;--size:2px;--alpha:0.51;animation-duration:18s;animation-delay:-7.57s"></i><i style="left:24.92%;--size:1px;--alpha:0.25;animation-duration:10s;animation-delay:-1.76s"></i><i style="left:86.73%;--size:1.5px;--alpha:0.34;animation-duration:11s;animation-delay:-10.23s"></i><i style="left:48.53%;--size:2px;--alpha:0.42;animation-duration:12s;animation-delay:-8.22s"></i><i style="left:10.33%;--size:1px;--alpha:0.51;animation-duration:13s;animation-delay:-5.72s"></i><i style="left:72.14%;--size:1.5px;--alpha:0.25;animation-duration:14s;animation-delay:-2.73s"></i><i style="left:33.94%;--size:2px;--alpha:0.34;animation-duration:15s;animation-delay:-14.25s"></i><i style="left:95.74%;--size:1px;--alpha:0.42;animation-duration:16s;animation-delay:-11.28s"></i><i style="left:57.55%;--size:1.5px;--alpha:0.51;animation-duration:17s;animation-delay:-7.82s"></i><i style="left:19.35%;--size:2px;--alpha:0.25;animation-duration:18s;animation-delay:-3.86s"></i><i style="left:81.15%;--size:1px;--alpha:0.34;animation-duration:10s;animation-delay:-9.69s"></i><i style="left:42.96%;--size:1.5px;--alpha:0.42;animation-duration:11s;animation-delay:-7.97s"></i><i style="left:4.76%;--size:2px;--alpha:0.51;animation-duration:12s;animation-delay:-5.75s"></i><i style="left:66.56%;--size:1px;--alpha:0.25;animation-duration:13s;animation-delay:-3.04s"></i><i style="left:28.37%;--size:1.5px;--alpha:0.34;animation-duration:14s;animation-delay:-13.85s"></i><i style="left:90.17%;--size:2px;--alpha:0.42;animation-duration:15s;animation-delay:-11.16s"></i><i style="left:51.97%;--size:1px;--alpha:0.51;animation-duration:16s;animation-delay:-7.98s"></i><i style="left:13.78%;--size:1.5px;--alpha:0.25;animation-duration:17s;animation-delay:-4.31s"></i><i style="left:75.58%;--size:2px;--alpha:0.34;animation-duration:18s;animation-delay:-0.15s"></i><i style="left:37.38%;--size:1px;--alpha:0.42;animation-duration:10s;animation-delay:-7.63s"></i><i style="left:99.19%;--size:1.5px;--alpha:0.51;animation-duration:11s;animation-delay:-5.70s"></i><i style="left:60.99%;--size:2px;--alpha:0.25;animation-duration:12s;animation-delay:-3.28s"></i><i style="left:22.79%;--size:1px;--alpha:0.34;animation-duration:13s;animation-delay:-0.36s"></i><i style="left:84.60%;--size:1.5px;--alpha:0.42;animation-duration:14s;animation-delay:-10.96s"></i><i style="left:46.40%;--size:2px;--alpha:0.51;animation-duration:15s;animation-delay:-8.07s"></i><i style="left:8.20%;--size:1px;--alpha:0.25;animation-duration:16s;animation-delay:-4.68s"></i><i style="left:70.01%;--size:1.5px;--alpha:0.34;animation-duration:17s;animation-delay:-0.81s"></i><i style="left:31.81%;--size:2px;--alpha:0.42;animation-duration:18s;animation-delay:-14.44s"></i><i style="left:93.61%;--size:1px;--alpha:0.51;animation-duration:10s;animation-delay:-5.57s"></i><i style="left:55.42%;--size:1.5px;--alpha:0.25;animation-duration:11s;animation-delay:-3.43s"></i><i style="left:17.22%;--size:2px;--alpha:0.34;animation-duration:12s;animation-delay:-0.80s"></i><i style="left:79.02%;--size:1px;--alpha:0.42;animation-duration:13s;animation-delay:-10.68s"></i><i style="left:40.83%;--size:1.5px;--alpha:0.51;animation-duration:14s;animation-delay:-8.07s"></i><i style="left:2.63%;--size:2px;--alpha:0.25;animation-duration:15s;animation-delay:-4.97s"></i><i style="left:64.43%;--size:1px;--alpha:0.34;animation-duration:16s;animation-delay:-1.38s"></i></div><main>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <filter id="brand-black" color-interpolation-filters="sRGB">
@@ -1001,7 +1007,7 @@ document.querySelectorAll("#page-snow i:nth-child(2n+1)").forEach((flake,i)=>{
 jamStart.showModal();
 jamStart.oncancel=e=>e.preventDefault();
 jamStart.onkeydown=e=>e.stopPropagation();
-jamStart.querySelector("button").onclick=()=>{jamStart.close();document.querySelector("#grid .cell")?.focus({preventScroll:true})};
+jamStart.querySelector("button").onclick=()=>{playStartChime().catch(()=>{});jamStart.close();document.querySelector("#grid .cell")?.focus({preventScroll:true})};
 </script>
 <section id="editor">
 
@@ -1562,6 +1568,23 @@ function voiceNote(index,color){
 }
 const noteAssets=instruments.map((v,i)=>voiceNote(i,v.color));
 
+const startEffects=jamStart.querySelector(".start-snow");
+for(const [x,y,delay,color] of [[22,36,0,"#ff568e"],[78,61,.65,"#7ddcff"],[66,27,1.2,"#ffe589"]]){
+  const note=new Image();note.alt="";note.className="start-note";
+  note.src=noteAssets[0].replace(encodeURIComponent(instruments[0].color),encodeURIComponent(color));
+  note.style.cssText="left:"+x+"%;top:"+y+"%;animation-delay:-"+delay+"s";
+  startEffects.append(note);
+}
+for(const [x,y,delay] of [[18,62,0],[82,35,1.9]]){
+  const burst=document.createElement("span");burst.className="start-burst";
+  burst.style.cssText="left:"+x+"%;top:"+y+"%";
+  for(let i=0;i<9;i++){
+    const dot=document.createElement("b"),angle=i*2*Math.PI/9;
+    dot.style.cssText="--dx:"+Math.round(30*Math.cos(angle))+"px;--dy:"+Math.round(30*Math.sin(angle))+"px;animation-delay:"+delay+"s";
+    burst.append(dot);
+  }
+  startEffects.append(burst);
+}
 const shortVoiceNames={"Acoustic Guitar": "Guitar1", "Clean Guitar": "Guitar2", "Drive Guitar": "Guitar3", "Vocal Kick": "Kick", "Vocal Snare": "Snare", "Tongue Click": "Click", "Vocal Bass": "V.Bass", "Vocal Chorus": "Chorus", "Vocal Scratch": "V.Scr"};
 function rowName(voice) {
   return voice.phrase ? voice.label : (shortVoiceNames[voice.label] ?? voice.label);
@@ -1934,6 +1957,18 @@ function render() {
 
 }
 
+async function playStartChime(){
+  context ??= new (window.AudioContext || window.webkitAudioContext)();
+  await context.resume();
+  for(const [delay,hz] of [[0,659.25],[.07,987.77]]){
+    const t=context.currentTime+delay,osc=context.createOscillator(),gain=context.createGain();
+    osc.frequency.value=hz;
+    gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.07,t+.006);
+    gain.gain.exponentialRampToValueAtTime(.0001,t+.14);
+    osc.connect(gain).connect(context.destination);osc.start(t);osc.stop(t+.15);
+    osc.onended=()=>{osc.disconnect();gain.disconnect()};
+  }
+}
 async function audioReady() {
   if (!context) {
     const AudioEngine = window.AudioContext || window.webkitAudioContext;
