@@ -1070,8 +1070,8 @@ body.studio #editor button:is(#instrument-toggle,#delete-mode){margin:0;box-sizi
 .studio #editor .bank-open::after{display:none}
 .studio #editor dialog#instrument-panel{position:fixed;inset:0;margin:auto;padding:14px;width:min(440px,calc(100vw - 32px));height:fit-content;max-height:80dvh;box-sizing:border-box;overflow:auto;border:1px solid #444;border-radius:12px;background:#101012;color:white}
 #instrument-panel::backdrop{background:#0009}
-#instrument-panel form{text-align:right}
-#instrument-panel form button{color:#ddd;background:#212124;border:1px solid #444;border-radius:6px;min-height:36px;padding:0 12px}
+#instrument-panel form{display:flex;justify-content:flex-end;margin:0 0 6px}
+body.studio #editor #instrument-panel form button{color:#ddd;background:transparent;border:0;min-height:40px;padding:0 8px;font:600 13px system-ui}
 .studio #editor .library #bank{padding-top:0}
 </style><style>
 .channel-head{gap:6px;flex-wrap:wrap}
@@ -1767,32 +1767,24 @@ function stopAudition(){
   }
   auditionBus=null;auditionButton=null;
 }
-function listenButton(voice){
-  const button=document.createElement("button");
-  button.type="button";button.className="sound-preview";
-  button.title=button.ariaLabel=rowName(voice)+" 소리 미리듣기";
-  button.innerHTML='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 8h3l4-3v10l-4-3H3z M13 7a4 4 0 0 1 0 6 M15 4.5a7.5 7.5 0 0 1 0 11"/></svg>';
-  button.onclick=async event=>{
-    event.stopPropagation();
-    stopAudition();const id=auditionId;
-    try{
-      await audioReady();if(id!==auditionId || !button.isConnected)return;
-      const bus=context.createGain();bus.gain.value=.42;bus.connect(context.destination);
-      auditionBus=bus;auditionButton=button;button.classList.add("listening");
-      const start=context.currentTime+.012,beat=60/Number(tempo.value);
-      if(voice.melody){
-        for(let b=0;b<beatCount;b++)playLeadBeat(voice,Math.floor(b/4),b%4,start+b*beat,beat,bus);
-      }else if(voice.phrase){
-        voice.phrase.forEach((part,b)=>[...part].forEach((ch,i)=>{
-          if(ch===".")return;
-          const v=catalog[syllables[ch]];
-          sampleHit(v.sample,start+(b+i/4)*beat,v.gain*(i%2?.74:1),Math.min(v.length,.3),undefined,bus,false);
-        }));
-      }else sampleHit(voice.sample,start,voice.gain,Math.min(voice.length,.55),voice.pitches?.[0],bus,false);
-      setTimeout(()=>{if(id===auditionId)stopAudition()},1000*(voice.phrase?beat*beatCount+.14:Math.min(voice.length,.55)+.18));
-    }catch{if(id===auditionId){stopAudition();status.textContent="미리듣기를 다시 눌러 주세요.";}}
-  };
-  return button;
+async function previewInstrument(voice,button){
+  stopAudition();
+  const request=auditionId;
+  try{
+    await audioReady();
+    if(request!==auditionId || !instrumentPanel.open)return;
+    const bus=context.createGain();
+    bus.gain.value=.42;
+    bus.connect(context.destination);
+    auditionBus=bus;
+    auditionButton=button;
+    button.classList.add("listening");
+    const duration=Math.min(voice.length,.55);
+    sampleHit(voice.sample,context.currentTime+.012,voice.gain,duration,voice.pitches?.[0],bus,false);
+    setTimeout(()=>{if(request===auditionId)stopAudition()},1000*(duration+.18));
+  }catch{
+    if(request===auditionId){stopAudition();status.textContent="악기를 다시 눌러 소리를 들어보세요.";}
+  }
 }
 function addRow(index) {
   if (buttons[index]) return;
@@ -1901,6 +1893,7 @@ deleteMode.onclick=()=>setDeleteMode(!grid.classList.contains("removing") && ban
 const instrumentBank=document.querySelector("#instrument-bank");
 const instrumentPanel=document.querySelector("#instrument-panel");
 const instrumentToggle=document.querySelector("#instrument-toggle");
+instrumentPanel.addEventListener("close",stopAudition);
 instrumentToggle.onclick=()=>{setDeleteMode(false);instrumentPanel.showModal()};
 const instrumentButtons=new Map();
 catalog.forEach((voice,source)=>{
@@ -1911,7 +1904,7 @@ catalog.forEach((voice,source)=>{
   button.textContent=rowName(voice);
   button.style.setProperty("--tone",rowColor(source));
   button.onclick=()=>{
-    instrumentPanel.close();
+    previewInstrument(voice,button);
     const existing=band().find(row=>instruments[row]===voice);
     if(existing!==undefined){selectRow(existing);return;}
     resetVisibleRows([...band(),source]);
