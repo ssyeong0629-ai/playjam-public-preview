@@ -988,6 +988,9 @@ body #editor #rack #grid button.cell{min-height:var(--row-control)}
 @keyframes start-hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-19px) rotate(8deg)}}
 @keyframes start-sparks{0%{opacity:0}6%{opacity:.9}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
 @media(prefers-reduced-motion:reduce){#jam-start.launching .start-note,#jam-start.launching .start-burst b{animation:none}}
+#grid .cell.tap-check .hit{visibility:hidden}
+#grid .cell.tap-check::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:var(--tone);font-size:17px;pointer-events:none}
+#grid .cell.tap-check{position:relative}
 </style></head>
 <body><div id="page-snow" aria-hidden="true"><i style="left:0.00%;--size:1px;--alpha:0.25;animation-duration:10s;animation-delay:-0.00s"></i><i style="left:61.80%;--size:1.5px;--alpha:0.34;animation-duration:11s;animation-delay:-8.30s"></i><i style="left:23.61%;--size:2px;--alpha:0.42;animation-duration:12s;animation-delay:-6.12s"></i><i style="left:85.41%;--size:1px;--alpha:0.51;animation-duration:13s;animation-delay:-3.44s"></i><i style="left:47.21%;--size:1.5px;--alpha:0.25;animation-duration:14s;animation-delay:-0.27s"></i><i style="left:9.02%;--size:2px;--alpha:0.34;animation-duration:15s;animation-delay:-11.62s"></i><i style="left:70.82%;--size:1px;--alpha:0.42;animation-duration:16s;animation-delay:-8.47s"></i><i style="left:32.62%;--size:1.5px;--alpha:0.51;animation-duration:17s;animation-delay:-4.83s"></i><i style="left:94.43%;--size:2px;--alpha:0.25;animation-duration:18s;animation-delay:-0.70s"></i><i style="left:56.23%;--size:1px;--alpha:0.34;animation-duration:10s;animation-delay:-7.94s"></i><i style="left:18.03%;--size:1.5px;--alpha:0.42;animation-duration:11s;animation-delay:-6.04s"></i><i style="left:79.84%;--size:2px;--alpha:0.51;animation-duration:12s;animation-delay:-3.64s"></i><i style="left:41.64%;--size:1px;--alpha:0.25;animation-duration:13s;animation-delay:-0.76s"></i><i style="left:3.44%;--size:1.5px;--alpha:0.34;animation-duration:14s;animation-delay:-11.39s"></i><i style="left:65.25%;--size:2px;--alpha:0.42;animation-duration:15s;animation-delay:-8.52s"></i><i style="left:27.05%;--size:1px;--alpha:0.51;animation-duration:16s;animation-delay:-5.17s"></i><i style="left:88.85%;--size:1.5px;--alpha:0.25;animation-duration:17s;animation-delay:-1.33s"></i><i style="left:50.66%;--size:2px;--alpha:0.34;animation-duration:18s;animation-delay:-14.99s"></i><i style="left:12.46%;--size:1px;--alpha:0.42;animation-duration:10s;animation-delay:-5.88s"></i><i style="left:74.26%;--size:1.5px;--alpha:0.51;animation-duration:11s;animation-delay:-3.77s"></i><i style="left:36.07%;--size:2px;--alpha:0.25;animation-duration:12s;animation-delay:-1.17s"></i><i style="left:97.87%;--size:1px;--alpha:0.34;animation-duration:13s;animation-delay:-11.08s"></i><i style="left:59.67%;--size:1.5px;--alpha:0.42;animation-duration:14s;animation-delay:-8.50s"></i><i style="left:21.48%;--size:2px;--alpha:0.51;animation-duration:15s;animation-delay:-5.43s"></i><i style="left:83.28%;--size:1px;--alpha:0.25;animation-duration:16s;animation-delay:-1.87s"></i><i style="left:45.09%;--size:1.5px;--alpha:0.34;animation-duration:17s;animation-delay:-14.82s"></i><i style="left:6.89%;--size:2px;--alpha:0.42;animation-duration:18s;animation-delay:-11.28s"></i><i style="left:68.69%;--size:1px;--alpha:0.51;animation-duration:10s;animation-delay:-3.82s"></i><i style="left:30.50%;--size:1.5px;--alpha:0.25;animation-duration:11s;animation-delay:-1.50s"></i><i style="left:92.30%;--size:2px;--alpha:0.34;animation-duration:12s;animation-delay:-10.70s"></i><i style="left:54.10%;--size:1px;--alpha:0.42;animation-duration:13s;animation-delay:-8.40s"></i><i style="left:15.91%;--size:1.5px;--alpha:0.51;animation-duration:14s;animation-delay:-5.62s"></i><i style="left:77.71%;--size:2px;--alpha:0.25;animation-duration:15s;animation-delay:-2.34s"></i><i style="left:39.51%;--size:1px;--alpha:0.34;animation-duration:16s;animation-delay:-14.58s"></i><i style="left:1.32%;--size:1.5px;--alpha:0.42;animation-duration:17s;animation-delay:-11.32s"></i><i style="left:63.12%;--size:2px;--alpha:0.51;animation-duration:18s;animation-delay:-7.57s"></i><i style="left:24.92%;--size:1px;--alpha:0.25;animation-duration:10s;animation-delay:-1.76s"></i><i style="left:86.73%;--size:1.5px;--alpha:0.34;animation-duration:11s;animation-delay:-10.23s"></i><i style="left:48.53%;--size:2px;--alpha:0.42;animation-duration:12s;animation-delay:-8.22s"></i><i style="left:10.33%;--size:1px;--alpha:0.51;animation-duration:13s;animation-delay:-5.72s"></i><i style="left:72.14%;--size:1.5px;--alpha:0.25;animation-duration:14s;animation-delay:-2.73s"></i><i style="left:33.94%;--size:2px;--alpha:0.34;animation-duration:15s;animation-delay:-14.25s"></i><i style="left:95.74%;--size:1px;--alpha:0.42;animation-duration:16s;animation-delay:-11.28s"></i><i style="left:57.55%;--size:1.5px;--alpha:0.51;animation-duration:17s;animation-delay:-7.82s"></i><i style="left:19.35%;--size:2px;--alpha:0.25;animation-duration:18s;animation-delay:-3.86s"></i><i style="left:81.15%;--size:1px;--alpha:0.34;animation-duration:10s;animation-delay:-9.69s"></i><i style="left:42.96%;--size:1.5px;--alpha:0.42;animation-duration:11s;animation-delay:-7.97s"></i><i style="left:4.76%;--size:2px;--alpha:0.51;animation-duration:12s;animation-delay:-5.75s"></i><i style="left:66.56%;--size:1px;--alpha:0.25;animation-duration:13s;animation-delay:-3.04s"></i><i style="left:28.37%;--size:1.5px;--alpha:0.34;animation-duration:14s;animation-delay:-13.85s"></i><i style="left:90.17%;--size:2px;--alpha:0.42;animation-duration:15s;animation-delay:-11.16s"></i><i style="left:51.97%;--size:1px;--alpha:0.51;animation-duration:16s;animation-delay:-7.98s"></i><i style="left:13.78%;--size:1.5px;--alpha:0.25;animation-duration:17s;animation-delay:-4.31s"></i><i style="left:75.58%;--size:2px;--alpha:0.34;animation-duration:18s;animation-delay:-0.15s"></i><i style="left:37.38%;--size:1px;--alpha:0.42;animation-duration:10s;animation-delay:-7.63s"></i><i style="left:99.19%;--size:1.5px;--alpha:0.51;animation-duration:11s;animation-delay:-5.70s"></i><i style="left:60.99%;--size:2px;--alpha:0.25;animation-duration:12s;animation-delay:-3.28s"></i><i style="left:22.79%;--size:1px;--alpha:0.34;animation-duration:13s;animation-delay:-0.36s"></i><i style="left:84.60%;--size:1.5px;--alpha:0.42;animation-duration:14s;animation-delay:-10.96s"></i><i style="left:46.40%;--size:2px;--alpha:0.51;animation-duration:15s;animation-delay:-8.07s"></i><i style="left:8.20%;--size:1px;--alpha:0.25;animation-duration:16s;animation-delay:-4.68s"></i><i style="left:70.01%;--size:1.5px;--alpha:0.34;animation-duration:17s;animation-delay:-0.81s"></i><i style="left:31.81%;--size:2px;--alpha:0.42;animation-duration:18s;animation-delay:-14.44s"></i><i style="left:93.61%;--size:1px;--alpha:0.51;animation-duration:10s;animation-delay:-5.57s"></i><i style="left:55.42%;--size:1.5px;--alpha:0.25;animation-duration:11s;animation-delay:-3.43s"></i><i style="left:17.22%;--size:2px;--alpha:0.34;animation-duration:12s;animation-delay:-0.80s"></i><i style="left:79.02%;--size:1px;--alpha:0.42;animation-duration:13s;animation-delay:-10.68s"></i><i style="left:40.83%;--size:1.5px;--alpha:0.51;animation-duration:14s;animation-delay:-8.07s"></i><i style="left:2.63%;--size:2px;--alpha:0.25;animation-duration:15s;animation-delay:-4.97s"></i><i style="left:64.43%;--size:1px;--alpha:0.34;animation-duration:16s;animation-delay:-1.38s"></i></div><main>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1616,6 +1619,26 @@ function rowTitle(index) {
 }
 const muted = new Map();
 const tapPatterns=new Map();
+const tapSessions=new Map();
+function inputBeatTap(row,beat){
+  const key=row+":"+beat,now=performance.now(),duration=60000/Number(tempo.value);
+  const previous=hits[row][beat],count=(previous+1)%5;
+  hits[row][beat]=count;
+  const session=tapSessions.get(key),button=buttons[row][beat];
+  clearTimeout(session?.timer);
+  if(!count){
+    tapPatterns.delete(key);tapSessions.delete(key);button.classList.remove("tap-check");return 0;
+  }
+  const start=session?.start??now,offset=(now-start)/duration;
+  const pattern=tapPatterns.get(key)??Array.from({length:previous},(_,i)=>i/previous);
+  if(!previous)tapPatterns.set(key,[0]);
+  else if(session && offset<1 && offset>pattern.at(-1))tapPatterns.set(key,[...pattern,offset]);
+  else tapPatterns.set(key,Array.from({length:count},(_,i)=>i/count));
+  button.classList.add("tap-check");
+  const timer=setTimeout(()=>{button.classList.remove("tap-check");tapSessions.delete(key)},duration);
+  tapSessions.set(key,{start:previous && session && offset<1?start:now,timer});
+  return count;
+}
 function band(){return [...visibleRows].filter(i=>!instruments[i].phrase)}
 function takeRow(i){
  const data={pos:band().indexOf(i),rhythm:hits[i].slice(),volume:volumeLevels[i],mute:muted.get(i),patterns:hits[i].map((_,b)=>tapPatterns.get(i+":"+b))};
@@ -1880,13 +1903,13 @@ function renderStaff(){
     const rows=staffRows.filter(row=>visible.includes(row)&&hits[row][b]);
     const width=btn.clientWidth,height=btn.clientHeight;
     if(!width||!height)return;
-    const signature=width+","+height+JSON.stringify(rows.map(row=>[row,hits[row][b],noteAssets[row],rowTitle(row)]));
+    const signature=width+","+height+JSON.stringify(rows.map(row=>[row,hits[row][b],tapPatterns.get(row+":"+b),noteAssets[row],rowTitle(row)]));
     if(btn.dataset.notes===signature)return;
     btn.dataset.notes=signature;
     btn.replaceChildren();
     btn.setAttribute("aria-label",(b+1)+"박 · "+(rows.length?rows.map(row=>rowTitle(row)+" "+hits[row][b]+"타").join(", "):"빈 칸"));
     const notes=rows.flatMap(row=>Array.from({length:hits[row][b]},(_,i)=>({
-      row,key:row+":"+hits[row][b]+":"+i,target:(i+.5)/hits[row][b],
+      row,key:row+":"+hits[row][b]+":"+i,target:Math.min(.95,(tapPatterns.get(row+":"+b)?.[i] ?? i/hits[row][b])+.5/hits[row][b]),
       level:.22+.56*((staffRows.indexOf(row)*3)%7)/6
     })));
     const prior=staffLayouts.get(btn);
@@ -2270,7 +2293,6 @@ animalToggle.onclick=()=>{animalOptions.hidden=!animalOptions.hidden;animalToggl
 document.addEventListener("click",e=>{if(!e.target.closest("#animals"))closeAnimals()});
 document.querySelector("#animals").onkeydown=e=>{if(e.key==="Escape"){closeAnimals();animalToggle.focus()}};
 function toggle(index, beat) {
-  tapPatterns.delete(index+":"+beat);
   stopAudition();
   const phrase=instruments[index].phrase;
   if(phrase){
@@ -2289,8 +2311,7 @@ function toggle(index, beat) {
     if(on && !wantPlayback) readyToStart();
     return;
   }
-  const count = (hits[index][beat]+1)%5;
-  hits[index][beat] = count;
+  const count=inputBeatTap(index,beat);
   if(count) cueInputBloom(index,beat);
   status.textContent = instruments[index].label + " " + (beat + 1) + "박 · " + (count ? count + "타" : "비움");
   render();
@@ -2331,8 +2352,7 @@ async function strikeKey(row,beat){
   startSpot.hidden=true;
   const voice=instruments[row],key=row+":"+beat;
   selectedBeat=beat;
-  hits[row][beat]=(hits[row][beat]+1)%5;
-  tapPatterns.delete(key);
+  inputBeatTap(row,beat);
   if(!hits[row][beat]){
     const scheduled=loopStrikes.get(key);
     if(scheduled && scheduled.time>context.currentTime)scheduled.cancel();
@@ -2499,8 +2519,9 @@ function drawCard() {
       const size=Math.min(count<=2?28:count===3?21:17,step*1.05);
       const center=300+(beat-(beatCount-1)/2)*(336/beatCount);
       for(let i=0;i<count;i++){
-        const x=center+(i-(count-1)/2)*(336/beatCount/count);
-        sparks.push({x,y,size,row,at:beat+i/count,d:value>=5?1+(value-5)/8:0});
+        const offset=tapPatterns.get(row+":"+beat)?.[i]??i/count;
+        const x=center+(Math.min(1-.08,offset+.5/count)-.5)*(336/beatCount);
+        sparks.push({x,y,size,row,at:beat+(tapPatterns.get(row+":"+beat)?.[i]??i/count),d:value>=5?1+(value-5)/8:0});
         add("image",{href:noteAssets[row],x:x-size/2,y:y+noteLift(row,beat,i)-size/2,width:size,height:size});
       }
       if(value>=5)add("rect",{x:center-8,y:y+size*.4,width:16,height:2,rx:1,fill:rowColor(row)});
