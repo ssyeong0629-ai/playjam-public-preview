@@ -774,7 +774,7 @@ body #editor #jump{grid-template-columns:1fr auto auto;gap:8px}
 #editor #bank>div{grid-template-columns:minmax(0,1fr);gap:4px;justify-items:center}
 @media(min-width:721px) and (pointer:fine){#editor #bank{grid-template-columns:repeat(10,minmax(0,1fr))}body #editor #bank button.sound-preview{width:32px}}
 @media(max-width:720px),(pointer:coarse){#editor #bank{grid-template-rows:auto;grid-auto-columns:76px}}
-</style><style>#editor #first-note-hint{margin:0 2px 6px;color:#aaa;font:400 12px/1.45 Pretendard,system-ui,sans-serif;word-break:keep-all}#first-note-hint[hidden]{display:none}</style><style>
+</style><style>#editor #first-note-hint{margin:0 2px 6px;color:#aaa;font:400 12px/1.45 Pretendard,system-ui,sans-serif;word-break:keep-all}#editor #first-note-hint[hidden]{display:block;visibility:hidden}</style><style>
 @media(max-width:720px),(pointer:coarse){
  body:has(#editor:not([hidden])){height:auto;min-height:100dvh;overflow-x:clip;overflow-y:visible}
  body:has(#editor:not([hidden])) main{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
