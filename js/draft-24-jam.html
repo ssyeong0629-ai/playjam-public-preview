@@ -2938,7 +2938,16 @@ function animateSphere(light,activeRows,rows,loops,sparks,main,freeze=false){
         const progress=seconds/.46;
         const onset=Math.round((p-seconds*Number(tempo.value)/60+beatCount)*4)% (beatCount*4);
         const angle=row*2.4+onset*1.7;
-        const cx=300+238*cos(angle),cy=400+232*sin(angle);
+        const halfWidth=main ? 300+sideRoom : 300;
+        const seed=row*41+onset*17;
+        const fraction=n=>n-Math.floor(n);
+        let cx,cy;
+        for(let attempt=0;attempt<24;attempt++){
+          const index=seed+attempt;
+          cx=300+(2*fraction(index*.754877666)-1)*(halfWidth-56);
+          cy=158+fraction(index*.569840296)*480;
+          if(Math.hypot(cx-300,cy-400)>285)break;
+        }
         g.globalAlpha=.88*(1-progress)**1.4;
         for(let k=0;k<8;k++){
           const ray=angle+k*T/8,dist=(10+52*Math.sqrt(progress))*(k%2?.77:1);
