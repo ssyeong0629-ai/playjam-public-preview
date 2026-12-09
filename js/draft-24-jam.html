@@ -991,7 +991,7 @@ body #editor #rack #grid button.cell{min-height:var(--row-control)}
 #grid .cell.tap-check .hit{visibility:hidden}
 #grid .cell.tap-check::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:var(--tone);font-size:17px;pointer-events:none}
 #grid .cell.tap-check{position:relative}
-</style></head>
+#tap-actions:not([hidden]){display:flex;justify-content:flex-end;gap:6px} #tap-actions button{min-width:44px;min-height:44px;color:white;background:#19191b;border:1px solid #555;border-radius:8px;font-size:18px}</style></head>
 <body><div id="page-snow" aria-hidden="true"><i style="left:0.00%;--size:1px;--alpha:0.25;animation-duration:10s;animation-delay:-0.00s"></i><i style="left:61.80%;--size:1.5px;--alpha:0.34;animation-duration:11s;animation-delay:-8.30s"></i><i style="left:23.61%;--size:2px;--alpha:0.42;animation-duration:12s;animation-delay:-6.12s"></i><i style="left:85.41%;--size:1px;--alpha:0.51;animation-duration:13s;animation-delay:-3.44s"></i><i style="left:47.21%;--size:1.5px;--alpha:0.25;animation-duration:14s;animation-delay:-0.27s"></i><i style="left:9.02%;--size:2px;--alpha:0.34;animation-duration:15s;animation-delay:-11.62s"></i><i style="left:70.82%;--size:1px;--alpha:0.42;animation-duration:16s;animation-delay:-8.47s"></i><i style="left:32.62%;--size:1.5px;--alpha:0.51;animation-duration:17s;animation-delay:-4.83s"></i><i style="left:94.43%;--size:2px;--alpha:0.25;animation-duration:18s;animation-delay:-0.70s"></i><i style="left:56.23%;--size:1px;--alpha:0.34;animation-duration:10s;animation-delay:-7.94s"></i><i style="left:18.03%;--size:1.5px;--alpha:0.42;animation-duration:11s;animation-delay:-6.04s"></i><i style="left:79.84%;--size:2px;--alpha:0.51;animation-duration:12s;animation-delay:-3.64s"></i><i style="left:41.64%;--size:1px;--alpha:0.25;animation-duration:13s;animation-delay:-0.76s"></i><i style="left:3.44%;--size:1.5px;--alpha:0.34;animation-duration:14s;animation-delay:-11.39s"></i><i style="left:65.25%;--size:2px;--alpha:0.42;animation-duration:15s;animation-delay:-8.52s"></i><i style="left:27.05%;--size:1px;--alpha:0.51;animation-duration:16s;animation-delay:-5.17s"></i><i style="left:88.85%;--size:1.5px;--alpha:0.25;animation-duration:17s;animation-delay:-1.33s"></i><i style="left:50.66%;--size:2px;--alpha:0.34;animation-duration:18s;animation-delay:-14.99s"></i><i style="left:12.46%;--size:1px;--alpha:0.42;animation-duration:10s;animation-delay:-5.88s"></i><i style="left:74.26%;--size:1.5px;--alpha:0.51;animation-duration:11s;animation-delay:-3.77s"></i><i style="left:36.07%;--size:2px;--alpha:0.25;animation-duration:12s;animation-delay:-1.17s"></i><i style="left:97.87%;--size:1px;--alpha:0.34;animation-duration:13s;animation-delay:-11.08s"></i><i style="left:59.67%;--size:1.5px;--alpha:0.42;animation-duration:14s;animation-delay:-8.50s"></i><i style="left:21.48%;--size:2px;--alpha:0.51;animation-duration:15s;animation-delay:-5.43s"></i><i style="left:83.28%;--size:1px;--alpha:0.25;animation-duration:16s;animation-delay:-1.87s"></i><i style="left:45.09%;--size:1.5px;--alpha:0.34;animation-duration:17s;animation-delay:-14.82s"></i><i style="left:6.89%;--size:2px;--alpha:0.42;animation-duration:18s;animation-delay:-11.28s"></i><i style="left:68.69%;--size:1px;--alpha:0.51;animation-duration:10s;animation-delay:-3.82s"></i><i style="left:30.50%;--size:1.5px;--alpha:0.25;animation-duration:11s;animation-delay:-1.50s"></i><i style="left:92.30%;--size:2px;--alpha:0.34;animation-duration:12s;animation-delay:-10.70s"></i><i style="left:54.10%;--size:1px;--alpha:0.42;animation-duration:13s;animation-delay:-8.40s"></i><i style="left:15.91%;--size:1.5px;--alpha:0.51;animation-duration:14s;animation-delay:-5.62s"></i><i style="left:77.71%;--size:2px;--alpha:0.25;animation-duration:15s;animation-delay:-2.34s"></i><i style="left:39.51%;--size:1px;--alpha:0.34;animation-duration:16s;animation-delay:-14.58s"></i><i style="left:1.32%;--size:1.5px;--alpha:0.42;animation-duration:17s;animation-delay:-11.32s"></i><i style="left:63.12%;--size:2px;--alpha:0.51;animation-duration:18s;animation-delay:-7.57s"></i><i style="left:24.92%;--size:1px;--alpha:0.25;animation-duration:10s;animation-delay:-1.76s"></i><i style="left:86.73%;--size:1.5px;--alpha:0.34;animation-duration:11s;animation-delay:-10.23s"></i><i style="left:48.53%;--size:2px;--alpha:0.42;animation-duration:12s;animation-delay:-8.22s"></i><i style="left:10.33%;--size:1px;--alpha:0.51;animation-duration:13s;animation-delay:-5.72s"></i><i style="left:72.14%;--size:1.5px;--alpha:0.25;animation-duration:14s;animation-delay:-2.73s"></i><i style="left:33.94%;--size:2px;--alpha:0.34;animation-duration:15s;animation-delay:-14.25s"></i><i style="left:95.74%;--size:1px;--alpha:0.42;animation-duration:16s;animation-delay:-11.28s"></i><i style="left:57.55%;--size:1.5px;--alpha:0.51;animation-duration:17s;animation-delay:-7.82s"></i><i style="left:19.35%;--size:2px;--alpha:0.25;animation-duration:18s;animation-delay:-3.86s"></i><i style="left:81.15%;--size:1px;--alpha:0.34;animation-duration:10s;animation-delay:-9.69s"></i><i style="left:42.96%;--size:1.5px;--alpha:0.42;animation-duration:11s;animation-delay:-7.97s"></i><i style="left:4.76%;--size:2px;--alpha:0.51;animation-duration:12s;animation-delay:-5.75s"></i><i style="left:66.56%;--size:1px;--alpha:0.25;animation-duration:13s;animation-delay:-3.04s"></i><i style="left:28.37%;--size:1.5px;--alpha:0.34;animation-duration:14s;animation-delay:-13.85s"></i><i style="left:90.17%;--size:2px;--alpha:0.42;animation-duration:15s;animation-delay:-11.16s"></i><i style="left:51.97%;--size:1px;--alpha:0.51;animation-duration:16s;animation-delay:-7.98s"></i><i style="left:13.78%;--size:1.5px;--alpha:0.25;animation-duration:17s;animation-delay:-4.31s"></i><i style="left:75.58%;--size:2px;--alpha:0.34;animation-duration:18s;animation-delay:-0.15s"></i><i style="left:37.38%;--size:1px;--alpha:0.42;animation-duration:10s;animation-delay:-7.63s"></i><i style="left:99.19%;--size:1.5px;--alpha:0.51;animation-duration:11s;animation-delay:-5.70s"></i><i style="left:60.99%;--size:2px;--alpha:0.25;animation-duration:12s;animation-delay:-3.28s"></i><i style="left:22.79%;--size:1px;--alpha:0.34;animation-duration:13s;animation-delay:-0.36s"></i><i style="left:84.60%;--size:1.5px;--alpha:0.42;animation-duration:14s;animation-delay:-10.96s"></i><i style="left:46.40%;--size:2px;--alpha:0.51;animation-duration:15s;animation-delay:-8.07s"></i><i style="left:8.20%;--size:1px;--alpha:0.25;animation-duration:16s;animation-delay:-4.68s"></i><i style="left:70.01%;--size:1.5px;--alpha:0.34;animation-duration:17s;animation-delay:-0.81s"></i><i style="left:31.81%;--size:2px;--alpha:0.42;animation-duration:18s;animation-delay:-14.44s"></i><i style="left:93.61%;--size:1px;--alpha:0.51;animation-duration:10s;animation-delay:-5.57s"></i><i style="left:55.42%;--size:1.5px;--alpha:0.25;animation-duration:11s;animation-delay:-3.43s"></i><i style="left:17.22%;--size:2px;--alpha:0.34;animation-duration:12s;animation-delay:-0.80s"></i><i style="left:79.02%;--size:1px;--alpha:0.42;animation-duration:13s;animation-delay:-10.68s"></i><i style="left:40.83%;--size:1.5px;--alpha:0.51;animation-duration:14s;animation-delay:-8.07s"></i><i style="left:2.63%;--size:2px;--alpha:0.25;animation-duration:15s;animation-delay:-4.97s"></i><i style="left:64.43%;--size:1px;--alpha:0.34;animation-duration:16s;animation-delay:-1.38s"></i></div><main>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <filter id="brand-black" color-interpolation-filters="sRGB">
@@ -1056,7 +1056,7 @@ launchButton.onclick=async()=>{
 <dt>루프 켜고 끄기</dt><dd>루프 이름 누르기</dd>
 <dt class="keyboard-only">키보드 연주</dt><dd class="keyboard-only">A S D F로 1~4박 입력<br>↑ ↓로 악기 이동<br>스페이스바로 재생·일시정지</dd>
 </dl></div></details></div>
-<div id="bank" role="group" aria-label="루프"></div><div id="rack"><div id="grid" class="grid" aria-label="악기별 박자 선택"></div>
+<div id="bank" role="group" aria-label="루프"></div><div id="tap-actions" hidden><button type="button" data-reset aria-label="저장 전 입력 초기화" title="저장 전 입력 초기화">↻</button><button type="button" data-save aria-label="입력한 리듬 저장" title="입력한 리듬 저장">✓</button></div><div id="rack"><div id="grid" class="grid" aria-label="악기별 박자 선택"></div>
 </div>
   </div>
 </div>
@@ -1619,28 +1619,34 @@ function rowTitle(index) {
 }
 const muted = new Map();
 const tapPatterns=new Map();
-const tapSessions=new Map();
+const pendingTaps=new Map();
+const tapActions=document.querySelector("#tap-actions");
 function inputBeatTap(row,beat){
-  const key=row+":"+beat,now=performance.now(),duration=60000/Number(tempo.value);
-  const previous=hits[row][beat],count=(previous+1)%5;
-  hits[row][beat]=count;
-  const session=tapSessions.get(key),button=buttons[row][beat];
-  clearTimeout(session?.timer);
-  if(!count){
-    tapPatterns.delete(key);tapSessions.delete(key);button.classList.remove("tap-check");return 0;
-  }
-  const start=session?.start??now,offset=(now-start)/duration;
-  const pattern=tapPatterns.get(key)??Array.from({length:previous},(_,i)=>i/previous);
-  if(!previous)tapPatterns.set(key,[0]);
-  else if(session && offset<1 && offset>pattern.at(-1))tapPatterns.set(key,[...pattern,offset]);
-  else tapPatterns.set(key,Array.from({length:count},(_,i)=>i/count));
-  button.classList.add("tap-check");
-  const timer=setTimeout(()=>{button.classList.remove("tap-check");tapSessions.delete(key)},duration);
-  tapSessions.set(key,{start:previous && session && offset<1?start:now,timer});
-  return count;
+  const key=row+":"+beat,now=performance.now();
+  let draft=pendingTaps.get(key);
+  if(!draft || !draft.times.length)draft={row,beat,times:[],duration:60000/Number(tempo.value)};
+  if(draft.times.length===4)draft.times=[];
+  else draft.times.push(now);
+  const elapsed=draft.times.at(-1)-draft.times[0];
+  const span=Math.max(draft.duration,elapsed/.90);
+  draft.pattern=draft.times.map(t=>(t-draft.times[0])/span);
+  pendingTaps.set(key,draft);
+  firstNotePlaced=true;
+  render();
+  return draft.times.length;
 }
+tapActions.querySelector("[data-save]").onclick=()=>{
+  for(const [key,{row,beat,pattern}] of pendingTaps){
+    hits[row][beat]=pattern.length;
+    if(pattern.length)tapPatterns.set(key,pattern.slice());else tapPatterns.delete(key);
+  }
+  pendingTaps.clear();render();
+  if(!wantPlayback && band().some(row=>hits[row].some(Boolean)))readyToStart();
+};
+tapActions.querySelector("[data-reset]").onclick=()=>{pendingTaps.clear();render()};
 function band(){return [...visibleRows].filter(i=>!instruments[i].phrase)}
 function takeRow(i){
+ for(const [key,draft] of pendingTaps)if(draft.row===i)pendingTaps.delete(key);
  const data={pos:band().indexOf(i),rhythm:hits[i].slice(),volume:volumeLevels[i],mute:muted.get(i),patterns:hits[i].map((_,b)=>tapPatterns.get(i+":"+b))};
  routes.get(i)?.disconnect();routes.delete(i);
  hits[i].forEach((_,b)=>tapPatterns.delete(i+":"+b));
@@ -1880,7 +1886,7 @@ function spaceStaffNotes(notes,width,height,previous){
       let cost=Infinity;
       for(let y=size/2+1;y<=height-size/2-1;y+=2){
         for(let x=size/2+1;x<=width-size/2-1;x+=2){
-          const d=3*(x-n.target*width)**2+(y-n.level*height)**2;
+          const d=60*(x-n.target*width)**2+(y-n.level*height)**2;
           if(d<cost && fits(x,y,size)){best={x,y,size};cost=d}
         }
       }
@@ -1900,16 +1906,18 @@ function renderStaff(){
   const visible=band();
   [...staff.children].forEach((btn,b)=>{
     btn.setAttribute("aria-pressed",String(b===selectedBeat));
-    const rows=staffRows.filter(row=>visible.includes(row)&&hits[row][b]);
+    const countFor=row=>pendingTaps.get(row+":"+b)?.pattern.length??hits[row][b];
+    const patternFor=row=>pendingTaps.get(row+":"+b)?.pattern??tapPatterns.get(row+":"+b);
+    const rows=staffRows.filter(row=>visible.includes(row)&&countFor(row));
     const width=btn.clientWidth,height=btn.clientHeight;
     if(!width||!height)return;
-    const signature=width+","+height+JSON.stringify(rows.map(row=>[row,hits[row][b],tapPatterns.get(row+":"+b),noteAssets[row],rowTitle(row)]));
+    const signature=width+","+height+JSON.stringify(rows.map(row=>[row,countFor(row),patternFor(row),noteAssets[row],rowTitle(row)]));
     if(btn.dataset.notes===signature)return;
     btn.dataset.notes=signature;
     btn.replaceChildren();
-    btn.setAttribute("aria-label",(b+1)+"박 · "+(rows.length?rows.map(row=>rowTitle(row)+" "+hits[row][b]+"타").join(", "):"빈 칸"));
-    const notes=rows.flatMap(row=>Array.from({length:hits[row][b]},(_,i)=>({
-      row,key:row+":"+hits[row][b]+":"+i,target:Math.min(.95,(tapPatterns.get(row+":"+b)?.[i] ?? i/hits[row][b])+.5/hits[row][b]),
+    btn.setAttribute("aria-label",(b+1)+"박 · "+(rows.length?rows.map(row=>rowTitle(row)+" "+countFor(row)+"타").join(", "):"빈 칸"));
+    const notes=rows.flatMap(row=>Array.from({length:countFor(row)},(_,i)=>({
+      row,key:row+":"+i+":"+(patternFor(row)?.[i]??i/countFor(row)),target:patternFor(row) ? .12+.76*patternFor(row)[i] : (i+.5)/countFor(row),
       level:.22+.56*((staffRows.indexOf(row)*3)%7)/6
     })));
     const prior=staffLayouts.get(btn);
@@ -1941,6 +1949,7 @@ window.addEventListener("resize",positionStartSpot);
 new ResizeObserver(positionStartSpot).observe(grid);
 
 function render() {
+  tapActions.hidden=!pendingTaps.size;
   renderStaff();
   if(wantPlayback || band().some(i=>hits[i].some(Boolean)))firstNotePlaced=true;
   for(const row of band()){
@@ -1956,7 +1965,7 @@ function render() {
 
   headings.slice(1).forEach((label, beat) => label.classList.toggle("selected", beat === selectedBeat));
   buttons.forEach((row, index) => row.forEach((button, beat) => {
-    const count = hits[index][beat];
+    const count = pendingTaps.get(index+":"+beat)?.pattern.length ?? hits[index][beat];
     if(instruments[index].phrase){
       const enabled=hits[index].some(Boolean); const state=enabled ? waitingLoops.has(index) ? "첫 박 대기" : "켜짐" : "꺼짐";
       button.textContent=rowTitle(index);
@@ -2311,11 +2320,7 @@ function toggle(index, beat) {
     if(on && !wantPlayback) readyToStart();
     return;
   }
-  const count=inputBeatTap(index,beat);
-  if(count) cueInputBloom(index,beat);
-  status.textContent = instruments[index].label + " " + (beat + 1) + "박 · " + (count ? count + "타" : "비움");
-  render();
-  if (count && timer === undefined && !wantPlayback) readyToStart();
+  inputBeatTap(index,beat);
 }
 
 function stop() {
@@ -2352,10 +2357,10 @@ async function strikeKey(row,beat){
   startSpot.hidden=true;
   const voice=instruments[row],key=row+":"+beat;
   selectedBeat=beat;
-  inputBeatTap(row,beat);
-  if(!hits[row][beat]){
+  const draftCount=inputBeatTap(row,beat);
+  if(!draftCount){
     const scheduled=loopStrikes.get(key);
-    if(scheduled && scheduled.time>context.currentTime)scheduled.cancel();
+    if(scheduled && context && scheduled.time>context.currentTime)scheduled.cancel();
     loopStrikes.delete(key);
     liveStrikes.delete(key);
     render();
@@ -2375,7 +2380,7 @@ async function strikeKey(row,beat){
     }
     loopStrikes.delete(key);
     liveStrikes.set(key,now);
-    if(!wantPlayback)await readyToStart();else render();
+    render();
   }catch{render();status.textContent="소리를 열지 못했어요. 다시 눌러 주세요."}
 }
 window.addEventListener("keydown", event => {
@@ -2388,7 +2393,7 @@ window.addEventListener("keydown", event => {
   if(target?.matches?.('input[type="range"]') && keyBeat<0)return;
   if (["Delete","Backspace"].includes(event.key)) {
     event.preventDefault();
-    if(!band().includes(selectedRow)||rack.classList.contains("loops"))return; tapPatterns.delete(selectedRow+":"+selectedBeat);hits[selectedRow][selectedBeat] = 0;
+    if(!band().includes(selectedRow)||rack.classList.contains("loops"))return; pendingTaps.delete(selectedRow+":"+selectedBeat);tapPatterns.delete(selectedRow+":"+selectedBeat);hits[selectedRow][selectedBeat] = 0;
     render();
     return;
   }
@@ -2413,7 +2418,7 @@ window.addEventListener("keydown", event => {
 transport.addEventListener("click", () => { if (wantPlayback) stop(); else readyToStart(); });
 clear.addEventListener("click", () => {
   chooseAnimal("Scratch");stop();wavePanel.inputBlooms=[];waitingLoops.clear();setBasic(true);
-  tapPatterns.clear();hits.forEach(row => row.fill(0));
+  pendingTaps.clear();tapPatterns.clear();hits.forEach(row => row.fill(0));
   volumeLevels.fill(50);tempo.value=tempo.defaultValue;tempo.oninput();
   muted.clear();resetVisibleRows(baseBand);
   for(const a of [instruments,hits,volumeLevels,noteAssets])a.length=catalog.length;
@@ -3441,7 +3446,7 @@ function openHash() {
   const rows = decodeJam(location.hash);
   if (!rows) return;
   waitingLoops.clear();setBasic(new URLSearchParams(location.hash.slice(1)).get("base")!=="0");tempo.value=rows.bpm; tempo.oninput();
-  tapPatterns.clear();hits.forEach(row=>row.fill(0));
+  pendingTaps.clear();tapPatterns.clear();hits.forEach(row=>row.fill(0));
   volumeLevels.fill(50);
   stop();
   muted.clear();resetVisibleRows(baseBand);
