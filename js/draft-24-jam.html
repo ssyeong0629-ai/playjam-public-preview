@@ -1020,8 +1020,8 @@ body.studio main{padding:0 8px 20px}
 .studio .studio-bar .tempo-tools{flex:1 1 100%;order:3}
 .studio #editor .jam-layout{display:flex;flex-direction:column;gap:8px}
 .studio #editor .jam-layout .wave-panel{height:clamp(160px,22dvh,215px)!important}
-.studio #editor .jam-layout .rhythm-editor{padding:10px!important}
-.studio #editor .library{width:100%;box-sizing:border-box;order:0;padding:9px 12px}
+.studio #editor .jam-layout>:is(.library,.rhythm-editor){padding:10px 6px!important}
+.studio #editor .library{width:100%;box-sizing:border-box;order:0}
 .studio #editor .rhythm-editor{order:1}
 .studio .rhythm-editor h2,.studio .library h2{font-size:14px}
 }
@@ -1060,7 +1060,7 @@ body.studio #editor{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 #instrument-panel[hidden]{display:none!important}
 @media(max-width:760px){
 .studio #editor .jam-layout>.library{order:0}
-.studio #editor .jam-layout>.rhythm-editor{order:1;padding-inline:6px!important}
+.studio #editor .jam-layout>.rhythm-editor{order:1}
 body.studio #editor #rack #grid{--instrument-column:78px}
 }
 </style><style>
